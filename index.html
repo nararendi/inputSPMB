@@ -27,7 +27,64 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
     }
+
+    /* Tema Keseluruhan */
+    body.theme-emerald {
+      --primary: #059669;
+      --primary-hover: #047857;
+    }
+    body.theme-emerald .sidebar { background: linear-gradient(180deg, #064e3b 0%, #022c22 100%); }
+    body.theme-emerald .nav-item.active { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
+
+    body.theme-ocean {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+    }
+    body.theme-ocean .sidebar { background: linear-gradient(180deg, #0c4a6e 0%, #082f49 100%); }
+    body.theme-ocean .nav-item.active { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35); }
+
+    body.theme-dark {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg: #0b1120;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    body.theme-dark .topbar,
+    body.theme-dark .card,
+    body.theme-dark .stat-card,
+    body.theme-dark .modal-card,
+    body.theme-dark .login-card {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    body.theme-dark .page-title,
+    body.theme-dark .stat-value,
+    body.theme-dark label,
+    body.theme-dark .preview-val,
+    body.theme-dark th,
+    body.theme-dark .modal-header h3 { color: #f8fafc; }
+    body.theme-dark th { background: #0f172a; }
+    body.theme-dark td,
+    body.theme-dark th,
+    body.theme-dark .modal-header,
+    body.theme-dark .modal-footer,
+    body.theme-dark .topbar,
+    body.theme-dark .section-title { border-color: #334155; }
+    body.theme-dark input,
+    body.theme-dark select,
+    body.theme-dark textarea {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+    body.theme-dark .btn-secondary { background: #334155; color: #f1f5f9; }
+    body.theme-dark .login-wrap { background: linear-gradient(135deg, #090d16 0%, #0f172a 100%); }
     .hidden { display: none !important; }
 
     /* Login */
@@ -840,6 +897,16 @@
         <!-- PAGE: SETTING -->
         <div id="page-setting" class="hidden">
           <div class="card">
+            <div class="section-title">Tema Tampilan Aplikasi</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-secondary" onclick="setTheme('default')">🟣 Indigo Modern</button>
+              <button type="button" class="btn btn-secondary" onclick="setTheme('emerald')">🟢 Emerald Green</button>
+              <button type="button" class="btn btn-secondary" onclick="setTheme('ocean')">🔵 Ocean Blue</button>
+              <button type="button" class="btn btn-secondary" onclick="setTheme('dark')">🌙 Dark Mode</button>
+            </div>
+          </div>
+
+          <div class="card">
             <div class="section-title">Manajemen User (Sheet Users)</div>
             <form id="userForm" style="margin-bottom: 20px;">
               <input type="hidden" id="user_id" name="id" />
@@ -919,6 +986,22 @@
       data: 'Data Siswa',
       setting: 'Setting & Manajemen User'
     };
+
+    function setTheme(theme) {
+      document.body.classList.remove('theme-dark', 'theme-emerald', 'theme-ocean');
+      if (theme && theme !== 'default') {
+        document.body.classList.add('theme-' + theme);
+      }
+      localStorage.setItem('spmb_theme', theme || 'default');
+      showToast('Tema diubah ke: ' + theme);
+    }
+
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('spmb_theme');
+      if (savedTheme && savedTheme !== 'default') {
+        document.body.classList.add('theme-' + savedTheme);
+      }
+    })();
 
     function showToast(msg) {
       const el = document.getElementById('toast');
