@@ -572,7 +572,10 @@
             <div class="grid">
               <div class="field">
                 <label for="nisn">NISN</label>
-                <input type="text" id="nisn" name="nisn" placeholder="10 digit NISN" />
+                <div style="display:flex;gap:6px;">
+                  <input type="text" id="nisn" name="nisn" placeholder="10 digit NISN" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnCekNisn" onclick="validasiNisn()" style="white-space:nowrap;">Validasi</button>
+                </div>
               </div>
               <div class="field">
                 <label for="nik">NIK</label>
@@ -973,6 +976,9 @@
       } else if (fnName === 'deleteUser') {
         action = 'deleteUser';
         data = { id: args[0] };
+      } else if (fnName === 'cekNisn') {
+        action = 'cekNisn';
+        data = { nisn: args[0] };
       }
 
       const res = await fetch(GAS_URL, {
@@ -1326,6 +1332,33 @@
         if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
           el.value = `${d} ${bulanIndo[m - 1]} ${y}`;
         }
+      }
+    }
+
+    async function validasiNisn() {
+      const nisn = document.getElementById('nisn').value.trim();
+      if (!/^\d{10}$/.test(nisn)) {
+        showToast('NISN harus terdiri dari 10 digit angka.');
+        return;
+      }
+      const btn = document.getElementById('btnCekNisn');
+      btn.disabled = true;
+      btn.textContent = 'Cek...';
+      try {
+        const res = await runGas('cekNisn', nisn);
+        if (res.success) {
+          showToast(`NISN Valid: ${res.nama || '-'} (${res.asal_sekolah || '-'})`);
+        } else if (res.needCaptcha) {
+          showToast(res.message);
+          window.open(res.url || 'https://nisn.data.kemendikdasmen.go.id/', '_blank');
+        } else {
+          showToast(res.message || 'NISN tidak ditemukan.');
+        }
+      } catch (err) {
+        showToast('Gagal cek NISN: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Validasi';
       }
     }
 

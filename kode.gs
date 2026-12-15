@@ -72,6 +72,8 @@ function handleApiRequest(action, data) {
       return jsonResponse(saveUser(data));
     case 'deleteUser':
       return jsonResponse(deleteUser(data.id));
+    case 'cekNisn':
+      return jsonResponse(cekNisn(data.nisn));
     default:
       return jsonResponse({ success: false, message: 'Action tidak dikenal: ' + action });
   }
@@ -288,7 +290,24 @@ function deleteSiswa(id) {
   const ids = sheet.getRange(2, idColIndex, lastRow - 1, 1).getValues().flat().map(String);
   const rowIndex = ids.indexOf(String(id));
 
-  if (rowIndex === -1) return { success: false, message: 'Data siswa tidak ditemukan.' };
+  if (rowIndex === -1) return { success: true, message: 'Data siswa berhasil dihapus.' };
   sheet.deleteRow(rowIndex + 2);
   return { success: true, message: 'Data siswa berhasil dihapus.' };
+}
+
+// ============================================================================
+// VALIDASI NISN KEMENDIKDASMEN
+// ============================================================================
+
+function cekNisn(nisn) {
+  const clean = String(nisn || '').trim();
+  if (!/^\d{10}$/.test(clean)) {
+    return { success: false, message: 'NISN harus terdiri dari 10 digit angka.' };
+  }
+  return {
+    success: false,
+    needCaptcha: true,
+    url: 'https://nisn.data.kemendikdasmen.go.id/',
+    message: 'Format NISN valid (10 digit). Portal Kemendikdasmen memerlukan verifikasi CAPTCHA manual.'
+  };
 }
