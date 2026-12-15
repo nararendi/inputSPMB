@@ -348,6 +348,56 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       z-index: 9999;
     }
+
+    /* Modal Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: var(--card);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 { margin: 0; font-size: 17px; color: var(--dark); }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 16px;
+      margin-bottom: 16px;
+    }
+    .preview-item { font-size: 13px; }
+    .preview-label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .preview-val { color: var(--dark); font-weight: 600; word-break: break-word; }
   </style>
 </head>
 <body>
@@ -812,6 +862,20 @@
     </div>
   </div>
 
+  <div id="previewModal" class="modal-backdrop hidden" onclick="if(event.target===this)closePreview()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="previewTitle">Detail Data Siswa</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closePreview()">✕</button>
+      </div>
+      <div class="modal-body" id="previewBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closePreview()">Tutup</button>
+        <button class="btn btn-primary" id="btnPreviewEdit">Edit Data</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -1019,7 +1083,7 @@
           <td>${s.jurusan || '-'}</td>
           <td><span class="badge ${s.status_berkas === 'Lengkap' ? 'badge-lengkap' : 'badge-pending'}">${s.status_berkas || '-'}</span></td>
           <td>
-            <button class="btn btn-secondary btn-sm" onclick="editSiswa('${s.id}')">Edit</button>
+            <button class="btn btn-primary btn-sm" onclick="lihatSiswa('${s.id}')">Lihat</button>
             <button class="btn btn-danger btn-sm" onclick="hapusSiswa('${s.id}', '${(s.nama || '').replace(/'/g, "\\'")}')">Hapus</button>
           </td>
         </tr>
@@ -1052,6 +1116,83 @@
         btn.textContent = 'Simpan Data';
       }
     });
+
+    function lihatSiswa(id) {
+      const s = siswaData.find(item => item.id === id);
+      if (!s) return;
+
+      document.getElementById('previewTitle').textContent = s.nama || 'Detail Data Siswa';
+      const item = (label, val) => `
+        <div class="preview-item">
+          <div class="preview-label">${label}</div>
+          <div class="preview-val">${val || '-'}</div>
+        </div>`;
+
+      document.getElementById('previewBody').innerHTML = `
+        <div class="section-title">A. Data Pendaftaran &amp; Sekolah Asal</div>
+        <div class="preview-grid">
+          ${item('Kelas', s.kelas)}
+          ${item('Jurusan', s.jurusan)}
+          ${item('Asal Sekolah', s.asal_sekolah)}
+          ${item('Status Berkas', s.status_berkas)}
+        </div>
+        <div class="section-title">B. Data Pribadi Siswa</div>
+        <div class="preview-grid">
+          ${item('NISN', s.nisn)}
+          ${item('NIK', s.nik)}
+          ${item('Nama Lengkap', s.nama)}
+          ${item('Jenis Kelamin', s.gender)}
+          ${item('Tempat Lahir', s.tempat_lahir)}
+          ${item('Tanggal Lahir', s.tgl_lahir)}
+          ${item('Agama', s.agama)}
+          ${item('No. HP Siswa', s.no_hp_siswa)}
+          ${item('No. KK', s.no_kk)}
+          ${item('Anak Ke-', s.anak_ke)}
+          ${item('Jumlah Saudara', s.jml_saudara)}
+          ${item('Berat / Tinggi', `${s.berat_badan || '-'} kg / ${s.tinggi_badan || '-'} cm`)}
+          ${item('Ukuran Seragam', s.ukuran_seragam)}
+        </div>
+        <div class="section-title">C. Alamat Lengkap</div>
+        <div class="preview-grid">
+          ${item('Alamat', s.alamat)}
+          ${item('RT / RW', `${s.rt || '-'} / ${s.rw || '-'}`)}
+          ${item('Kelurahan / Desa', s.kelurahan)}
+          ${item('Kecamatan', s.kecamatan)}
+          ${item('Kabupaten / Kota', s.kab_kota)}
+          ${item('Provinsi', s.provinsi)}
+        </div>
+        <div class="section-title">D. Data Ayah</div>
+        <div class="preview-grid">
+          ${item('Nama Ayah', s.nama_ayah)}
+          ${item('NIK Ayah', s.nik_ayah)}
+          ${item('Tahun Lahir', s.thn_lahir_ayah)}
+          ${item('Pendidikan', s.pendidikan_ayah)}
+          ${item('Pekerjaan', s.pekerjaan_ayah)}
+          ${item('Penghasilan', s.penghasilan_ayah)}
+          ${item('No. HP Ayah', s.no_hp_ayah)}
+        </div>
+        <div class="section-title">E. Data Ibu</div>
+        <div class="preview-grid">
+          ${item('Nama Ibu', s.nama_ibu)}
+          ${item('NIK Ibu', s.nik_ibu)}
+          ${item('Tahun Lahir', s.thn_lahir_ibu)}
+          ${item('Pendidikan', s.pendidikan_ibu)}
+          ${item('Pekerjaan', s.pekerjaan_ibu)}
+          ${item('Penghasilan', s.penghasilan_ibu)}
+          ${item('No. HP Ibu', s.no_hp_ibu)}
+        </div>
+      `;
+
+      document.getElementById('btnPreviewEdit').onclick = () => {
+        closePreview();
+        editSiswa(id);
+      };
+      document.getElementById('previewModal').classList.remove('hidden');
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.add('hidden');
+    }
 
     function editSiswa(id) {
       const s = siswaData.find(item => item.id === id);
