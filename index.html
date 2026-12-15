@@ -926,6 +926,7 @@
     }
 
     function switchPage(page) {
+      localStorage.setItem('spmb_page', page);
       ['dashboard', 'input', 'data', 'setting'].forEach(p => {
         const el = document.getElementById('page-' + p);
         const isActive = p === page;
@@ -997,6 +998,7 @@
         const res = await runGas('loginUser', username, password);
         if (res.success) {
           currentUser = res.user;
+          localStorage.setItem('spmb_user', JSON.stringify(currentUser));
           document.getElementById('userFullname').textContent = currentUser.fullname;
           document.getElementById('userRole').textContent = currentUser.role;
           document.getElementById('loginView').classList.add('hidden');
@@ -1016,10 +1018,31 @@
 
     function logout() {
       currentUser = null;
+      localStorage.removeItem('spmb_user');
+      localStorage.removeItem('spmb_page');
       document.getElementById('loginPassword').value = '';
       document.getElementById('appView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     }
+
+    // Pulihkan sesi login & halaman terakhir saat refresh
+    (function initSession() {
+      try {
+        const savedUser = localStorage.getItem('spmb_user');
+        if (savedUser) {
+          currentUser = JSON.parse(savedUser);
+          document.getElementById('userFullname').textContent = currentUser.fullname || '-';
+          document.getElementById('userRole').textContent = currentUser.role || '-';
+          document.getElementById('loginView').classList.add('hidden');
+          document.getElementById('appView').classList.remove('hidden');
+          const savedPage = localStorage.getItem('spmb_page') || 'dashboard';
+          switchPage(savedPage);
+          loadSiswa();
+        }
+      } catch (e) {
+        localStorage.removeItem('spmb_user');
+      }
+    })();
 
     async function loadSiswa() {
       try {
