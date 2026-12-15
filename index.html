@@ -563,6 +563,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzSIDBLCYJkaS2pOR-46C-UW_8PKnyaIrHt5NmVCIk3RQ1l0kywbLADLL9HVFYqaJxf/exec';
     let siswaData = [];
     let currentUser = null;
 
@@ -573,16 +574,40 @@
       setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    function runGas(fnName, ...args) {
-      return new Promise((resolve, reject) => {
-        if (typeof google !== 'undefined' && google.script && google.script.run) {
+    async function runGas(fnName, ...args) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        return new Promise((resolve, reject) => {
           google.script.run
             .withSuccessHandler(resolve)
             .withFailureHandler(reject)[fnName](...args);
-        } else {
-          reject(new Error('Jalankan melalui Google Apps Script Web App.'));
-        }
+        });
+      }
+
+      let action = fnName;
+      let data = {};
+      if (fnName === 'loginUser') {
+        action = 'login';
+        data = { username: args[0], password: args[1] };
+      } else if (fnName === 'getSiswaList') {
+        action = 'getSiswa';
+      } else if (fnName === 'saveSiswa') {
+        action = 'saveSiswa';
+        data = args[0];
+      } else if (fnName === 'deleteSiswa') {
+        action = 'deleteSiswa';
+        data = { id: args[0] };
+      }
+
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, data })
       });
+      const json = await res.json();
+      if (fnName === 'getSiswaList') {
+        return json.data || [];
+      }
+      return json;
     }
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
