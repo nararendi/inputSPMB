@@ -1195,7 +1195,7 @@
           ${item('Nama Lengkap', s.nama)}
           ${item('Jenis Kelamin', s.gender)}
           ${item('Tempat Lahir', s.tempat_lahir)}
-          ${item('Tanggal Lahir', s.tgl_lahir)}
+          ${item('Tanggal Lahir', formatTanggalIndo(s.tgl_lahir))}
           ${item('Agama', s.agama)}
           ${item('No. HP Siswa', s.no_hp_siswa)}
           ${item('No. KK', s.no_kk)}
@@ -1273,6 +1273,36 @@
       } catch (err) {
         showToast('Error: ' + err.message);
       }
+    }
+
+    function formatTanggalIndo(val) {
+      if (!val || val === '-') return '-';
+      const raw = String(val).trim();
+      const bulanIndo = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const bulanEn = {
+        january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
+        july: 6, august: 7, september: 8, october: 9, november: 10, december: 11
+      };
+
+      // YYYY-MM-DD
+      let m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (m) {
+        const monthIdx = parseInt(m[2], 10) - 1;
+        if (monthIdx >= 0 && monthIdx < 12) {
+          return `${parseInt(m[3], 10)} ${bulanIndo[monthIdx]} ${m[1]}`;
+        }
+      }
+
+      // D MMMM YYYY (English)
+      m = raw.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+      if (m && bulanEn[m[2].toLowerCase()] !== undefined) {
+        return `${parseInt(m[1], 10)} ${bulanIndo[bulanEn[m[2].toLowerCase()]]} ${m[3]}`;
+      }
+
+      return raw;
     }
 
     function formatTglLahirInput(el) {
