@@ -429,6 +429,14 @@
               <div class="stat-label">Berkas Pending</div>
               <div class="stat-value" id="statPending">0</div>
             </div>
+            <div class="stat-card" style="border-left-color: #0284c7;">
+              <div class="stat-label">Siswa Laki-laki</div>
+              <div class="stat-value" id="statLaki">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: #db2777;">
+              <div class="stat-label">Siswa Perempuan</div>
+              <div class="stat-value" id="statPerempuan">0</div>
+            </div>
           </div>
 
           <div class="card">
@@ -439,6 +447,8 @@
                   <tr>
                     <th>Jurusan</th>
                     <th>Jumlah Siswa</th>
+                    <th>Laki-laki</th>
+                    <th>Perempuan</th>
                     <th>Lengkap</th>
                     <th>Pending</th>
                   </tr>
@@ -919,10 +929,14 @@
       const total = siswaData.length;
       const lengkap = siswaData.filter(s => s.status_berkas === 'Lengkap').length;
       const pending = siswaData.filter(s => s.status_berkas === 'Pending').length;
+      const laki = siswaData.filter(s => s.gender === 'Laki-laki').length;
+      const perempuan = siswaData.filter(s => s.gender === 'Perempuan').length;
 
       document.getElementById('statTotal').textContent = total;
       document.getElementById('statLengkap').textContent = lengkap;
       document.getElementById('statPending').textContent = pending;
+      document.getElementById('statLaki').textContent = laki;
+      document.getElementById('statPerempuan').textContent = perempuan;
 
       const jurusanList = [
         'Rekayasa Perangkat Lunak (RPL)',
@@ -931,9 +945,11 @@
       ];
       document.getElementById('jurusanSummaryBody').innerHTML = jurusanList.map(j => {
         const rows = siswaData.filter(s => s.jurusan === j);
+        const lk = rows.filter(s => s.gender === 'Laki-laki').length;
+        const pr = rows.filter(s => s.gender === 'Perempuan').length;
         const l = rows.filter(s => s.status_berkas === 'Lengkap').length;
         const p = rows.filter(s => s.status_berkas === 'Pending').length;
-        return `<tr><td><strong>${j}</strong></td><td>${rows.length}</td><td>${l}</td><td>${p}</td></tr>`;
+        return `<tr><td><strong>${j}</strong></td><td>${rows.length}</td><td>${lk}</td><td>${pr}</td><td>${l}</td><td>${p}</td></tr>`;
       }).join('');
     }
 
