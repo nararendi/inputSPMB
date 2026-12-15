@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Input Data SPMB</title>
+  <title>Sistem Input Data SPMB</title>
   <style>
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --dark: #1e293b;
+      --darker: #0f172a;
       --bg: #f1f5f9;
       --card: #ffffff;
       --border: #cbd5e1;
@@ -17,6 +18,7 @@
       --success: #16a34a;
       --warning: #d97706;
       --danger: #dc2626;
+      --sidebar-w: 240px;
     }
     * { box-sizing: border-box; }
     body {
@@ -44,67 +46,143 @@
       border-radius: 12px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
-    .login-card h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      color: var(--dark);
-    }
-    .login-card p {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; color: var(--dark); }
+    .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
 
-    /* Header */
-    header {
+    /* App Shell with Sidebar */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-w);
       background: var(--dark);
       color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      z-index: 100;
+    }
+    .sidebar-header {
+      padding: 20px 18px;
+      font-size: 18px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-nav {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .nav-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .sidebar-footer {
+      padding: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .sidebar-footer .user-name {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .sidebar-footer .user-role {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid #e2e8f0;
       padding: 14px 24px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    header .brand {
-      font-size: 18px;
-      font-weight: 700;
-    }
-    header .user-info {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 14px;
     }
-
-    /* Container & Tabs */
-    .container {
-      max-width: 1180px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      padding: 10px 18px;
+    .menu-toggle {
+      display: none;
+      background: var(--bg);
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 8px;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 18px;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .page-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .content {
+      padding: 24px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    /* Card & Form */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .content {
+        padding: 16px;
+      }
+    }
+
+    /* Cards & Stats */
     .card {
       background: var(--card);
       border-radius: 12px;
@@ -112,6 +190,25 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
       margin-bottom: 20px;
     }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border-left: 4px solid var(--primary);
+    }
+    .stat-card.success { border-left-color: var(--success); }
+    .stat-card.warning { border-left-color: var(--warning); }
+    .stat-card .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .stat-card .stat-value { font-size: 28px; font-weight: 800; color: var(--dark); margin-top: 4px; }
+
+    /* Form */
     .section-title {
       font-size: 16px;
       font-weight: 700;
@@ -121,7 +218,6 @@
       margin: 24px 0 16px;
     }
     .section-title:first-child { margin-top: 0; }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -130,16 +226,8 @@
     .col-span-2 { grid-column: span 2; }
     @media (max-width: 640px) { .col-span-2 { grid-column: span 1; } }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--dark);
-    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 13px; font-weight: 600; color: var(--dark); }
     label .req { color: var(--danger); }
     input, select, textarea {
       width: 100%;
@@ -188,29 +276,16 @@
       gap: 10px;
       margin-bottom: 16px;
     }
-    .toolbar input, .toolbar select {
-      width: auto;
-      min-width: 180px;
-    }
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    .toolbar input, .toolbar select { width: auto; min-width: 180px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
       padding: 10px 12px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       white-space: nowrap;
     }
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--dark);
-    }
+    th { background: #f8fafc; font-weight: 700; color: var(--dark); }
     .badge {
       padding: 3px 8px;
       border-radius: 999px;
@@ -256,305 +331,405 @@
     </div>
   </div>
 
-  <!-- APP VIEW -->
-  <div id="appView" class="hidden">
-    <header>
-      <div class="brand">Sistem Input Data SPMB</div>
-      <div class="user-info">
-        <span id="userDisplay"></span>
-        <button class="btn btn-secondary btn-sm" onclick="logout()">Keluar</button>
+  <!-- APP SHELL -->
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>SPMB Panel</span>
+        <button class="btn btn-sm btn-secondary menu-toggle" onclick="toggleSidebar()">✕</button>
       </div>
-    </header>
-
-    <div class="container">
-      <div class="tabs">
-        <button class="tab-btn active" id="tabFormBtn" onclick="switchTab('form')">Form Input SPMB</button>
-        <button class="tab-btn" id="tabListBtn" onclick="switchTab('list')">Data Siswa (<span id="totalSiswa">0</span>)</button>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="nav-dashboard" onclick="switchPage('dashboard')">📊 Dashboard</button>
+        <button class="nav-item" id="nav-input" onclick="switchPage('input')">📝 Input SPMB</button>
+        <button class="nav-item" id="nav-data" onclick="switchPage('data')">📋 Data Siswa (<span id="totalSiswaBadge">0</span>)</button>
+        <button class="nav-item" id="nav-setting" onclick="switchPage('setting')">⚙️ Setting</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-name" id="userFullname">-</div>
+        <div class="user-role" id="userRole">-</div>
+        <button class="btn btn-danger btn-sm" style="width: 100%;" onclick="logout()">Keluar</button>
       </div>
+    </aside>
 
-      <!-- FORM INPUT -->
-      <div id="formTab" class="card">
-        <form id="spmbForm">
-          <input type="hidden" id="id" name="id" />
-
-          <div class="section-title">A. Data Pendaftaran &amp; Sekolah Asal</div>
-          <div class="grid">
-            <div class="field">
-              <label for="kelas">Kelas <span class="req">*</span></label>
-              <select id="kelas" name="kelas" required>
-                <option value="Kelas X (Sepuluh)">Kelas X (Sepuluh)</option>
-                <option value="Kelas XI (Sebelas)">Kelas XI (Sebelas)</option>
-                <option value="Kelas XII (Dua Belas)">Kelas XII (Dua Belas)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="jurusan">Jurusan <span class="req">*</span></label>
-              <select id="jurusan" name="jurusan" required>
-                <option value="">-- Pilih Jurusan --</option>
-                <option value="Rekayasa Perangkat Lunak (RPL)">Rekayasa Perangkat Lunak (RPL)</option>
-                <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
-                <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="asal_sekolah">Asal Sekolah</label>
-              <input type="text" id="asal_sekolah" name="asal_sekolah" placeholder="Contoh: SMPN 2 DAYEUHKOLOT" />
-            </div>
-            <div class="field">
-              <label for="status_berkas">Status Berkas <span class="req">*</span></label>
-              <select id="status_berkas" name="status_berkas" required>
-                <option value="Lengkap">Lengkap</option>
-                <option value="Pending">Pending</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="section-title">B. Data Pribadi Siswa</div>
-          <div class="grid">
-            <div class="field">
-              <label for="nisn">NISN</label>
-              <input type="text" id="nisn" name="nisn" placeholder="10 digit NISN" />
-            </div>
-            <div class="field">
-              <label for="nik">NIK</label>
-              <input type="text" id="nik" name="nik" placeholder="16 digit NIK" />
-            </div>
-            <div class="field col-span-2">
-              <label for="nama">Nama Lengkap <span class="req">*</span></label>
-              <input type="text" id="nama" name="nama" required placeholder="Nama lengkap sesuai ijazah/KK" />
-            </div>
-            <div class="field">
-              <label for="gender">Jenis Kelamin <span class="req">*</span></label>
-              <select id="gender" name="gender" required>
-                <option value="Laki-laki">Laki-laki</option>
-                <option value="Perempuan">Perempuan</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="tempat_lahir">Tempat Lahir</label>
-              <input type="text" id="tempat_lahir" name="tempat_lahir" placeholder="Contoh: BANDUNG" />
-            </div>
-            <div class="field">
-              <label for="tgl_lahir">Tanggal Lahir</label>
-              <input type="date" id="tgl_lahir" name="tgl_lahir" />
-            </div>
-            <div class="field">
-              <label for="agama">Agama</label>
-              <select id="agama" name="agama">
-                <option value="Islam">Islam</option>
-                <option value="Kristen">Kristen</option>
-                <option value="Katolik">Katolik</option>
-                <option value="Hindu">Hindu</option>
-                <option value="Buddha">Buddha</option>
-                <option value="Konghucu">Konghucu</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="no_hp_siswa">No. HP Siswa</label>
-              <input type="text" id="no_hp_siswa" name="no_hp_siswa" placeholder="08xxxxxxxxxx" />
-            </div>
-            <div class="field">
-              <label for="no_kk">No. Kartu Keluarga (KK)</label>
-              <input type="text" id="no_kk" name="no_kk" placeholder="16 digit No. KK" />
-            </div>
-            <div class="field">
-              <label for="anak_ke">Anak Ke-</label>
-              <input type="number" id="anak_ke" name="anak_ke" min="1" />
-            </div>
-            <div class="field">
-              <label for="jml_saudara">Jumlah Saudara</label>
-              <input type="number" id="jml_saudara" name="jml_saudara" min="0" />
-            </div>
-            <div class="field">
-              <label for="berat_badan">Berat Badan (kg)</label>
-              <input type="number" id="berat_badan" name="berat_badan" step="0.1" />
-            </div>
-            <div class="field">
-              <label for="tinggi_badan">Tinggi Badan (cm)</label>
-              <input type="number" id="tinggi_badan" name="tinggi_badan" step="0.1" />
-            </div>
-            <div class="field">
-              <label for="ukuran_seragam">Ukuran Seragam</label>
-              <select id="ukuran_seragam" name="ukuran_seragam">
-                <option value="-">-</option>
-                <option value="S">S</option>
-                <option value="M">M</option>
-                <option value="L">L</option>
-                <option value="XL">XL</option>
-                <option value="XXL">XXL</option>
-                <option value="XXXL">XXXL</option>
-                <option value="4XL">4XL</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="section-title">C. Alamat Lengkap</div>
-          <div class="grid">
-            <div class="field col-span-2">
-              <label for="alamat">Alamat / Kampung / Jalan</label>
-              <input type="text" id="alamat" name="alamat" placeholder="Contoh: KP. CILEBAK" />
-            </div>
-            <div class="field">
-              <label for="rt">RT</label>
-              <input type="text" id="rt" name="rt" placeholder="Contoh: 01" />
-            </div>
-            <div class="field">
-              <label for="rw">RW</label>
-              <input type="text" id="rw" name="rw" placeholder="Contoh: 03" />
-            </div>
-            <div class="field">
-              <label for="kelurahan">Kelurahan / Desa</label>
-              <input type="text" id="kelurahan" name="kelurahan" />
-            </div>
-            <div class="field">
-              <label for="kecamatan">Kecamatan</label>
-              <input type="text" id="kecamatan" name="kecamatan" />
-            </div>
-            <div class="field">
-              <label for="kab_kota">Kabupaten / Kota</label>
-              <input type="text" id="kab_kota" name="kab_kota" placeholder="Contoh: KAB. BANDUNG" />
-            </div>
-            <div class="field">
-              <label for="provinsi">Provinsi</label>
-              <input type="text" id="provinsi" name="provinsi" value="JAWA BARAT" />
-            </div>
-          </div>
-
-          <div class="section-title">D. Data Ayah</div>
-          <div class="grid">
-            <div class="field">
-              <label for="nama_ayah">Nama Ayah</label>
-              <input type="text" id="nama_ayah" name="nama_ayah" />
-            </div>
-            <div class="field">
-              <label for="nik_ayah">NIK Ayah</label>
-              <input type="text" id="nik_ayah" name="nik_ayah" />
-            </div>
-            <div class="field">
-              <label for="thn_lahir_ayah">Tahun Lahir Ayah</label>
-              <input type="text" id="thn_lahir_ayah" name="thn_lahir_ayah" placeholder="Contoh: 1980" />
-            </div>
-            <div class="field">
-              <label for="pendidikan_ayah">Pendidikan Ayah</label>
-              <select id="pendidikan_ayah" name="pendidikan_ayah">
-                <option value="-">-</option>
-                <option value="SD">SD</option>
-                <option value="SMP">SMP</option>
-                <option value="SMA/SMK">SMA/SMK</option>
-                <option value="D3">D3</option>
-                <option value="S1">S1</option>
-                <option value="S2">S2</option>
-                <option value="S3">S3</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="pekerjaan_ayah">Pekerjaan Ayah</label>
-              <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah" placeholder="Contoh: KARYAWAN SWASTA" />
-            </div>
-            <div class="field">
-              <label for="penghasilan_ayah">Penghasilan Ayah</label>
-              <select id="penghasilan_ayah" name="penghasilan_ayah">
-                <option value="-">-</option>
-                <option value="< 1 Juta">&lt; 1 Juta</option>
-                <option value="1 - 3 Juta">1 - 3 Juta</option>
-                <option value="3 - 5 Juta">3 - 5 Juta</option>
-                <option value="> 5 Juta">&gt; 5 Juta</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="no_hp_ayah">No. HP Ayah</label>
-              <input type="text" id="no_hp_ayah" name="no_hp_ayah" />
-            </div>
-          </div>
-
-          <div class="section-title">E. Data Ibu</div>
-          <div class="grid">
-            <div class="field">
-              <label for="nama_ibu">Nama Ibu</label>
-              <input type="text" id="nama_ibu" name="nama_ibu" />
-            </div>
-            <div class="field">
-              <label for="nik_ibu">NIK Ibu</label>
-              <input type="text" id="nik_ibu" name="nik_ibu" />
-            </div>
-            <div class="field">
-              <label for="thn_lahir_ibu">Tahun Lahir Ibu</label>
-              <input type="text" id="thn_lahir_ibu" name="thn_lahir_ibu" placeholder="Contoh: 1983" />
-            </div>
-            <div class="field">
-              <label for="pendidikan_ibu">Pendidikan Ibu</label>
-              <select id="pendidikan_ibu" name="pendidikan_ibu">
-                <option value="-">-</option>
-                <option value="SD">SD</option>
-                <option value="SMP">SMP</option>
-                <option value="SMA/SMK">SMA/SMK</option>
-                <option value="D3">D3</option>
-                <option value="S1">S1</option>
-                <option value="S2">S2</option>
-                <option value="S3">S3</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="pekerjaan_ibu">Pekerjaan Ibu</label>
-              <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu" value="MENGURUS RUMAH TANGGA" />
-            </div>
-            <div class="field">
-              <label for="penghasilan_ibu">Penghasilan Ibu</label>
-              <select id="penghasilan_ibu" name="penghasilan_ibu">
-                <option value="-">-</option>
-                <option value="< 1 Juta">&lt; 1 Juta</option>
-                <option value="1 - 3 Juta">1 - 3 Juta</option>
-                <option value="3 - 5 Juta">3 - 5 Juta</option>
-                <option value="> 5 Juta">&gt; 5 Juta</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="no_hp_ibu">No. HP Ibu</label>
-              <input type="text" id="no_hp_ibu" name="no_hp_ibu" />
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset Form</button>
-            <button type="submit" class="btn btn-primary" id="btnSave">Simpan Data</button>
-          </div>
-        </form>
+    <div class="main-area">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <h2 class="page-title" id="pageTitle">Dashboard</h2>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="switchPage('input')">+ Tambah Siswa</button>
       </div>
 
-      <!-- DATA TABLE -->
-      <div id="listTab" class="card hidden">
-        <div class="toolbar">
-          <input type="text" id="searchInput" placeholder="Cari nama / NISN / sekolah..." oninput="renderTable()" />
-          <select id="filterJurusan" onchange="renderTable()">
-            <option value="">Semua Jurusan</option>
-            <option value="Rekayasa Perangkat Lunak (RPL)">RPL</option>
-            <option value="Teknik Sepeda Motor (TSM)">TSM</option>
-            <option value="Teknik Kendaraan Ringan (TKR)">TKR</option>
-          </select>
-          <select id="filterStatus" onchange="renderTable()">
-            <option value="">Semua Status</option>
-            <option value="Lengkap">Lengkap</option>
-            <option value="Pending">Pending</option>
-          </select>
-          <button class="btn btn-secondary" onclick="loadSiswa()">Muat Ulang</button>
+      <div class="content">
+        <!-- PAGE: DASHBOARD -->
+        <div id="page-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Pendaftar</div>
+              <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-card success">
+              <div class="stat-label">Berkas Lengkap</div>
+              <div class="stat-value" id="statLengkap">0</div>
+            </div>
+            <div class="stat-card warning">
+              <div class="stat-label">Berkas Pending</div>
+              <div class="stat-value" id="statPending">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">Rekap Per Jurusan</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jurusan</th>
+                    <th>Jumlah Siswa</th>
+                    <th>Lengkap</th>
+                    <th>Pending</th>
+                  </tr>
+                </thead>
+                <tbody id="jurusanSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>NISN</th>
-                <th>Nama</th>
-                <th>L/P</th>
-                <th>Asal Sekolah</th>
-                <th>Jurusan</th>
-                <th>Status</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="siswaTableBody"></tbody>
-          </table>
+        <!-- PAGE: INPUT SPMB -->
+        <div id="page-input" class="card hidden">
+          <form id="spmbForm">
+            <input type="hidden" id="id" name="id" />
+
+            <div class="section-title">A. Data Pendaftaran &amp; Sekolah Asal</div>
+            <div class="grid">
+              <div class="field">
+                <label for="kelas">Kelas <span class="req">*</span></label>
+                <select id="kelas" name="kelas" required>
+                  <option value="Kelas X (Sepuluh)">Kelas X (Sepuluh)</option>
+                  <option value="Kelas XI (Sebelas)">Kelas XI (Sebelas)</option>
+                  <option value="Kelas XII (Dua Belas)">Kelas XII (Dua Belas)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jurusan">Jurusan <span class="req">*</span></label>
+                <select id="jurusan" name="jurusan" required>
+                  <option value="">-- Pilih Jurusan --</option>
+                  <option value="Rekayasa Perangkat Lunak (RPL)">Rekayasa Perangkat Lunak (RPL)</option>
+                  <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
+                  <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="asal_sekolah">Asal Sekolah</label>
+                <input type="text" id="asal_sekolah" name="asal_sekolah" placeholder="Contoh: SMPN 2 DAYEUHKOLOT" />
+              </div>
+              <div class="field">
+                <label for="status_berkas">Status Berkas <span class="req">*</span></label>
+                <select id="status_berkas" name="status_berkas" required>
+                  <option value="Lengkap">Lengkap</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="section-title">B. Data Pribadi Siswa</div>
+            <div class="grid">
+              <div class="field">
+                <label for="nisn">NISN</label>
+                <input type="text" id="nisn" name="nisn" placeholder="10 digit NISN" />
+              </div>
+              <div class="field">
+                <label for="nik">NIK</label>
+                <input type="text" id="nik" name="nik" placeholder="16 digit NIK" />
+              </div>
+              <div class="field col-span-2">
+                <label for="nama">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="nama" name="nama" required placeholder="Nama lengkap sesuai ijazah/KK" />
+              </div>
+              <div class="field">
+                <label for="gender">Jenis Kelamin <span class="req">*</span></label>
+                <select id="gender" name="gender" required>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tempat_lahir">Tempat Lahir</label>
+                <input type="text" id="tempat_lahir" name="tempat_lahir" placeholder="Contoh: BANDUNG" />
+              </div>
+              <div class="field">
+                <label for="tgl_lahir">Tanggal Lahir</label>
+                <input type="date" id="tgl_lahir" name="tgl_lahir" />
+              </div>
+              <div class="field">
+                <label for="agama">Agama</label>
+                <select id="agama" name="agama">
+                  <option value="Islam">Islam</option>
+                  <option value="Kristen">Kristen</option>
+                  <option value="Katolik">Katolik</option>
+                  <option value="Hindu">Hindu</option>
+                  <option value="Buddha">Buddha</option>
+                  <option value="Konghucu">Konghucu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="no_hp_siswa">No. HP Siswa</label>
+                <input type="text" id="no_hp_siswa" name="no_hp_siswa" placeholder="08xxxxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="no_kk">No. Kartu Keluarga (KK)</label>
+                <input type="text" id="no_kk" name="no_kk" placeholder="16 digit No. KK" />
+              </div>
+              <div class="field">
+                <label for="anak_ke">Anak Ke-</label>
+                <input type="number" id="anak_ke" name="anak_ke" min="1" />
+              </div>
+              <div class="field">
+                <label for="jml_saudara">Jumlah Saudara</label>
+                <input type="number" id="jml_saudara" name="jml_saudara" min="0" />
+              </div>
+              <div class="field">
+                <label for="berat_badan">Berat Badan (kg)</label>
+                <input type="number" id="berat_badan" name="berat_badan" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="tinggi_badan">Tinggi Badan (cm)</label>
+                <input type="number" id="tinggi_badan" name="tinggi_badan" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="ukuran_seragam">Ukuran Seragam</label>
+                <select id="ukuran_seragam" name="ukuran_seragam">
+                  <option value="-">-</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                  <option value="XXL">XXL</option>
+                  <option value="XXXL">XXXL</option>
+                  <option value="4XL">4XL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="section-title">C. Alamat Lengkap</div>
+            <div class="grid">
+              <div class="field col-span-2">
+                <label for="alamat">Alamat / Kampung / Jalan</label>
+                <input type="text" id="alamat" name="alamat" placeholder="Contoh: KP. CILEBAK" />
+              </div>
+              <div class="field">
+                <label for="rt">RT</label>
+                <input type="text" id="rt" name="rt" placeholder="Contoh: 01" />
+              </div>
+              <div class="field">
+                <label for="rw">RW</label>
+                <input type="text" id="rw" name="rw" placeholder="Contoh: 03" />
+              </div>
+              <div class="field">
+                <label for="kelurahan">Kelurahan / Desa</label>
+                <input type="text" id="kelurahan" name="kelurahan" />
+              </div>
+              <div class="field">
+                <label for="kecamatan">Kecamatan</label>
+                <input type="text" id="kecamatan" name="kecamatan" />
+              </div>
+              <div class="field">
+                <label for="kab_kota">Kabupaten / Kota</label>
+                <input type="text" id="kab_kota" name="kab_kota" placeholder="Contoh: KAB. BANDUNG" />
+              </div>
+              <div class="field">
+                <label for="provinsi">Provinsi</label>
+                <input type="text" id="provinsi" name="provinsi" value="JAWA BARAT" />
+              </div>
+            </div>
+
+            <div class="section-title">D. Data Ayah</div>
+            <div class="grid">
+              <div class="field">
+                <label for="nama_ayah">Nama Ayah</label>
+                <input type="text" id="nama_ayah" name="nama_ayah" />
+              </div>
+              <div class="field">
+                <label for="nik_ayah">NIK Ayah</label>
+                <input type="text" id="nik_ayah" name="nik_ayah" />
+              </div>
+              <div class="field">
+                <label for="thn_lahir_ayah">Tahun Lahir Ayah</label>
+                <input type="text" id="thn_lahir_ayah" name="thn_lahir_ayah" placeholder="Contoh: 1980" />
+              </div>
+              <div class="field">
+                <label for="pendidikan_ayah">Pendidikan Ayah</label>
+                <select id="pendidikan_ayah" name="pendidikan_ayah">
+                  <option value="-">-</option>
+                  <option value="SD">SD</option>
+                  <option value="SMP">SMP</option>
+                  <option value="SMA/SMK">SMA/SMK</option>
+                  <option value="D3">D3</option>
+                  <option value="S1">S1</option>
+                  <option value="S2">S2</option>
+                  <option value="S3">S3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pekerjaan_ayah">Pekerjaan Ayah</label>
+                <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah" placeholder="Contoh: KARYAWAN SWASTA" />
+              </div>
+              <div class="field">
+                <label for="penghasilan_ayah">Penghasilan Ayah</label>
+                <select id="penghasilan_ayah" name="penghasilan_ayah">
+                  <option value="-">-</option>
+                  <option value="< 1 Juta">&lt; 1 Juta</option>
+                  <option value="1 - 3 Juta">1 - 3 Juta</option>
+                  <option value="3 - 5 Juta">3 - 5 Juta</option>
+                  <option value="> 5 Juta">&gt; 5 Juta</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="no_hp_ayah">No. HP Ayah</label>
+                <input type="text" id="no_hp_ayah" name="no_hp_ayah" />
+              </div>
+            </div>
+
+            <div class="section-title">E. Data Ibu</div>
+            <div class="grid">
+              <div class="field">
+                <label for="nama_ibu">Nama Ibu</label>
+                <input type="text" id="nama_ibu" name="nama_ibu" />
+              </div>
+              <div class="field">
+                <label for="nik_ibu">NIK Ibu</label>
+                <input type="text" id="nik_ibu" name="nik_ibu" />
+              </div>
+              <div class="field">
+                <label for="thn_lahir_ibu">Tahun Lahir Ibu</label>
+                <input type="text" id="thn_lahir_ibu" name="thn_lahir_ibu" placeholder="Contoh: 1983" />
+              </div>
+              <div class="field">
+                <label for="pendidikan_ibu">Pendidikan Ibu</label>
+                <select id="pendidikan_ibu" name="pendidikan_ibu">
+                  <option value="-">-</option>
+                  <option value="SD">SD</option>
+                  <option value="SMP">SMP</option>
+                  <option value="SMA/SMK">SMA/SMK</option>
+                  <option value="D3">D3</option>
+                  <option value="S1">S1</option>
+                  <option value="S2">S2</option>
+                  <option value="S3">S3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pekerjaan_ibu">Pekerjaan Ibu</label>
+                <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu" value="MENGURUS RUMAH TANGGA" />
+              </div>
+              <div class="field">
+                <label for="penghasilan_ibu">Penghasilan Ibu</label>
+                <select id="penghasilan_ibu" name="penghasilan_ibu">
+                  <option value="-">-</option>
+                  <option value="< 1 Juta">&lt; 1 Juta</option>
+                  <option value="1 - 3 Juta">1 - 3 Juta</option>
+                  <option value="3 - 5 Juta">3 - 5 Juta</option>
+                  <option value="> 5 Juta">&gt; 5 Juta</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="no_hp_ibu">No. HP Ibu</label>
+                <input type="text" id="no_hp_ibu" name="no_hp_ibu" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset Form</button>
+              <button type="submit" class="btn btn-primary" id="btnSave">Simpan Data</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PAGE: DATA SISWA -->
+        <div id="page-data" class="card hidden">
+          <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Cari nama / NISN / sekolah..." oninput="renderTable()" />
+            <select id="filterJurusan" onchange="renderTable()">
+              <option value="">Semua Jurusan</option>
+              <option value="Rekayasa Perangkat Lunak (RPL)">RPL</option>
+              <option value="Teknik Sepeda Motor (TSM)">TSM</option>
+              <option value="Teknik Kendaraan Ringan (TKR)">TKR</option>
+            </select>
+            <select id="filterStatus" onchange="renderTable()">
+              <option value="">Semua Status</option>
+              <option value="Lengkap">Lengkap</option>
+              <option value="Pending">Pending</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadSiswa()">Muat Ulang</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>NISN</th>
+                  <th>Nama</th>
+                  <th>L/P</th>
+                  <th>Asal Sekolah</th>
+                  <th>Jurusan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="siswaTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PAGE: SETTING -->
+        <div id="page-setting" class="hidden">
+          <div class="card">
+            <div class="section-title">Manajemen User (Sheet Users)</div>
+            <form id="userForm" style="margin-bottom: 20px;">
+              <input type="hidden" id="user_id" name="id" />
+              <div class="grid">
+                <div class="field">
+                  <label for="user_username">Username <span class="req">*</span></label>
+                  <input type="text" id="user_username" name="username" required />
+                </div>
+                <div class="field">
+                  <label for="user_fullname">Nama Lengkap <span class="req">*</span></label>
+                  <input type="text" id="user_fullname" name="fullname" required />
+                </div>
+                <div class="field">
+                  <label for="user_role">Role</label>
+                  <select id="user_role" name="role">
+                    <option value="Administrator">Administrator</option>
+                    <option value="Operator">Operator</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="user_password">Password</label>
+                  <input type="password" id="user_password" name="password" placeholder="Kosongkan jika tidak diubah" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="resetUserForm()">Reset</button>
+                <button type="submit" class="btn btn-primary" id="btnSaveUser">Simpan User</button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Username</th>
+                    <th>Nama Lengkap</th>
+                    <th>Role</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -565,13 +740,35 @@
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzSIDBLCYJkaS2pOR-46C-UW_8PKnyaIrHt5NmVCIk3RQ1l0kywbLADLL9HVFYqaJxf/exec';
     let siswaData = [];
+    let usersData = [];
     let currentUser = null;
+
+    const PAGE_TITLES = {
+      dashboard: 'Dashboard',
+      input: 'Input Data SPMB',
+      data: 'Data Siswa',
+      setting: 'Setting & Manajemen User'
+    };
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function switchPage(page) {
+      ['dashboard', 'input', 'data', 'setting'].forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('hidden', p !== page);
+        document.getElementById('nav-' + p).classList.toggle('active', p === page);
+      });
+      document.getElementById('pageTitle').textContent = PAGE_TITLES[page] || 'SPMB';
+      document.getElementById('sidebar').classList.remove('open');
+      if (page === 'setting') loadUsers();
     }
 
     async function runGas(fnName, ...args) {
@@ -596,6 +793,14 @@
       } else if (fnName === 'deleteSiswa') {
         action = 'deleteSiswa';
         data = { id: args[0] };
+      } else if (fnName === 'getUsersList') {
+        action = 'getUsers';
+      } else if (fnName === 'saveUser') {
+        action = 'saveUser';
+        data = args[0];
+      } else if (fnName === 'deleteUser') {
+        action = 'deleteUser';
+        data = { id: args[0] };
       }
 
       const res = await fetch(GAS_URL, {
@@ -604,7 +809,7 @@
         body: JSON.stringify({ action, data })
       });
       const json = await res.json();
-      if (fnName === 'getSiswaList') {
+      if (fnName === 'getSiswaList' || fnName === 'getUsersList') {
         return json.data || [];
       }
       return json;
@@ -621,9 +826,11 @@
         const res = await runGas('loginUser', username, password);
         if (res.success) {
           currentUser = res.user;
-          document.getElementById('userDisplay').textContent = `${currentUser.fullname} (${currentUser.role})`;
+          document.getElementById('userFullname').textContent = currentUser.fullname;
+          document.getElementById('userRole').textContent = currentUser.role;
           document.getElementById('loginView').classList.add('hidden');
           document.getElementById('appView').classList.remove('hidden');
+          switchPage('dashboard');
           loadSiswa();
         } else {
           showToast(res.message || 'Login gagal');
@@ -643,23 +850,38 @@
       document.getElementById('loginView').classList.remove('hidden');
     }
 
-    function switchTab(tab) {
-      const isForm = tab === 'form';
-      document.getElementById('formTab').classList.toggle('hidden', !isForm);
-      document.getElementById('listTab').classList.toggle('hidden', isForm);
-      document.getElementById('tabFormBtn').classList.toggle('active', isForm);
-      document.getElementById('tabListBtn').classList.toggle('active', !isForm);
-    }
-
     async function loadSiswa() {
       try {
         const data = await runGas('getSiswaList');
         siswaData = Array.isArray(data) ? data : [];
-        document.getElementById('totalSiswa').textContent = siswaData.length;
+        document.getElementById('totalSiswaBadge').textContent = siswaData.length;
+        renderDashboard();
         renderTable();
       } catch (err) {
         showToast('Gagal memuat data: ' + err.message);
       }
+    }
+
+    function renderDashboard() {
+      const total = siswaData.length;
+      const lengkap = siswaData.filter(s => s.status_berkas === 'Lengkap').length;
+      const pending = siswaData.filter(s => s.status_berkas === 'Pending').length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statLengkap').textContent = lengkap;
+      document.getElementById('statPending').textContent = pending;
+
+      const jurusanList = [
+        'Rekayasa Perangkat Lunak (RPL)',
+        'Teknik Sepeda Motor (TSM)',
+        'Teknik Kendaraan Ringan (TKR)'
+      ];
+      document.getElementById('jurusanSummaryBody').innerHTML = jurusanList.map(j => {
+        const rows = siswaData.filter(s => s.jurusan === j);
+        const l = rows.filter(s => s.status_berkas === 'Lengkap').length;
+        const p = rows.filter(s => s.status_berkas === 'Pending').length;
+        return `<tr><td><strong>${j}</strong></td><td>${rows.length}</td><td>${l}</td><td>${p}</td></tr>`;
+      }).join('');
     }
 
     function renderTable() {
@@ -736,7 +958,7 @@
           form.elements[key].value = s[key] === '-' ? '' : s[key];
         }
       });
-      switchTab('form');
+      switchPage('input');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast('Mode edit: ' + s.nama);
     }
@@ -759,6 +981,92 @@
     function resetForm() {
       document.getElementById('spmbForm').reset();
       document.getElementById('id').value = '';
+    }
+
+    // =========================================================================
+    // SETTING / USERS
+    // =========================================================================
+    async function loadUsers() {
+      try {
+        const data = await runGas('getUsersList');
+        usersData = Array.isArray(data) ? data : [];
+        const tbody = document.getElementById('usersTableBody');
+        if (usersData.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">Tidak ada user</td></tr>';
+          return;
+        }
+        tbody.innerHTML = usersData.map((u, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${u.username}</td>
+            <td><strong>${u.fullname}</strong></td>
+            <td>${u.role}</td>
+            <td>
+              <button class="btn btn-secondary btn-sm" onclick="editUser('${u.id}')">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="hapusUser('${u.id}', '${u.username}')">Hapus</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        showToast('Gagal memuat user: ' + err.message);
+      }
+    }
+
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveUser');
+      btn.disabled = true;
+      const payload = {
+        id: document.getElementById('user_id').value,
+        username: document.getElementById('user_username').value.trim(),
+        fullname: document.getElementById('user_fullname').value.trim(),
+        role: document.getElementById('user_role').value,
+        password: document.getElementById('user_password').value
+      };
+      try {
+        const res = await runGas('saveUser', payload);
+        if (res.success) {
+          showToast(res.message);
+          resetUserForm();
+          loadUsers();
+        } else {
+          showToast(res.message || 'Gagal menyimpan user');
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function editUser(id) {
+      const u = usersData.find(item => item.id === id);
+      if (!u) return;
+      document.getElementById('user_id').value = u.id;
+      document.getElementById('user_username').value = u.username;
+      document.getElementById('user_fullname').value = u.fullname;
+      document.getElementById('user_role').value = u.role;
+      document.getElementById('user_password').value = '';
+    }
+
+    async function hapusUser(id, username) {
+      if (!confirm(`Hapus user "${username}"?`)) return;
+      try {
+        const res = await runGas('deleteUser', id);
+        if (res.success) {
+          showToast(res.message);
+          loadUsers();
+        } else {
+          showToast(res.message || 'Gagal menghapus user');
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    function resetUserForm() {
+      document.getElementById('userForm').reset();
+      document.getElementById('user_id').value = '';
     }
   </script>
 </body>
