@@ -523,7 +523,7 @@
               </div>
               <div class="field">
                 <label for="tgl_lahir">Tanggal Lahir</label>
-                <input type="date" id="tgl_lahir" name="tgl_lahir" />
+                <input type="text" id="tgl_lahir" name="tgl_lahir" placeholder="Contoh: 1/1/89 -> 1 Januari 1989" onblur="formatTglLahirInput(this)" />
               </div>
               <div class="field">
                 <label for="agama">Agama</label>
@@ -1044,6 +1044,30 @@
         }
       } catch (err) {
         showToast('Error: ' + err.message);
+      }
+    }
+
+    function formatTglLahirInput(el) {
+      const raw = el.value.trim();
+      if (!raw) return;
+
+      const bulanIndo = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      // Cocokkan format d/m/yy atau d/m/yyyy (juga d-m-yy / d-m-yyyy)
+      const match = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if (match) {
+        const d = parseInt(match[1], 10);
+        const m = parseInt(match[2], 10);
+        let y = parseInt(match[3], 10);
+        if (match[3].length === 2) {
+          y = y >= 50 ? 1900 + y : 2000 + y;
+        }
+        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          el.value = `${d} ${bulanIndo[m - 1]} ${y}`;
+        }
       }
     }
 

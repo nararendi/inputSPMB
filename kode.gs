@@ -128,7 +128,7 @@ function readSheetAsObjects(sheetName, defaultHeaders, headerColor) {
   const lastCol = sheet.getLastColumn();
   if (lastRow <= 1 || lastCol === 0) return [];
 
-  const values = sheet.getRange(1, 1, lastRow, lastCol).getValues();
+  const values = sheet.getRange(1, 1, lastRow, lastCol).getDisplayValues();
   const headers = values[0].map(h => String(h).trim());
   const rows = [];
 
@@ -138,15 +138,8 @@ function readSheetAsObjects(sheetName, defaultHeaders, headerColor) {
     const obj = {};
     for (let j = 0; j < headers.length; j++) {
       const key = headers[j];
-      let val = row[j];
-      if (key === 'tgl_lahir') {
-        val = formatDateValue(val);
-      } else if (val === null || val === undefined) {
-        val = '';
-      } else {
-        val = String(val);
-      }
-      obj[key] = val;
+      const val = row[j];
+      obj[key] = val === null || val === undefined ? '' : String(val).trim();
     }
     rows.push(obj);
   }
@@ -270,12 +263,17 @@ function saveSiswa(data) {
     const ids = sheet.getRange(2, idColIndex, lastRow - 1, 1).getValues().flat().map(String);
     const rowIndex = ids.indexOf(recordId);
     if (rowIndex !== -1) {
-      sheet.getRange(rowIndex + 2, 1, 1, headers.length).setValues([rowValues]);
+      const targetRange = sheet.getRange(rowIndex + 2, 1, 1, headers.length);
+      targetRange.setNumberFormat('@');
+      targetRange.setValues([rowValues]);
       return { success: true, message: 'Data siswa berhasil diperbarui.', id: recordId };
     }
   }
 
-  sheet.appendRow(rowValues);
+  const newRow = sheet.getLastRow() + 1;
+  const newRange = sheet.getRange(newRow, 1, 1, headers.length);
+  newRange.setNumberFormat('@');
+  newRange.setValues([rowValues]);
   return { success: true, message: 'Data siswa berhasil disimpan.', id: recordId };
 }
 
