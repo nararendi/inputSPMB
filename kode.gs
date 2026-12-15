@@ -29,11 +29,18 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.action) {
     return handleApiRequest(e.parameter.action, e.parameter);
   }
-  return HtmlService.createTemplateFromFile('index')
-    .evaluate()
-    .setTitle('Input Data SPMB')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  try {
+    return HtmlService.createTemplateFromFile('index')
+      .evaluate()
+      .setTitle('Input Data SPMB')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  } catch (err) {
+    return jsonResponse({
+      success: true,
+      message: 'API SPMB aktif. Gunakan parameter ?action=... atau POST JSON (atau tambahkan file index.html di Apps Script).'
+    });
+  }
 }
 
 /**
