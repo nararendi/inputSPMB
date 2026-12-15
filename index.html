@@ -510,7 +510,10 @@
   <div id="appView" class="app-shell hidden">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <span>SPMB Panel</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img id="sidebarLogo" class="hidden" style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;" alt="Logo" />
+          <span>SPMB Panel</span>
+        </div>
         <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Tutup menu">✕</button>
       </div>
       <nav class="sidebar-nav">
@@ -900,6 +903,14 @@
         <!-- PAGE: SETTING -->
         <div id="page-setting" class="hidden">
           <div class="card">
+            <div class="section-title">Logo Aplikasi</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+              <input type="file" id="logoUploadInput" accept="image/*" onchange="handleLogoUpload(event)" style="max-width:280px;" />
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeLogo()">Hapus Logo</button>
+            </div>
+          </div>
+
+          <div class="card">
             <div class="section-title">Tema Tampilan Aplikasi</div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <button type="button" class="btn btn-secondary" onclick="setTheme('default')">🟣 Indigo Modern</button>
@@ -1004,6 +1015,42 @@
       if (savedTheme && savedTheme !== 'default') {
         document.body.classList.add('theme-' + savedTheme);
       }
+    })();
+
+    function applyLogo(dataUrl) {
+      const img = document.getElementById('sidebarLogo');
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+      } else {
+        img.removeAttribute('src');
+        img.classList.add('hidden');
+      }
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        localStorage.setItem('spmb_logo', dataUrl);
+        applyLogo(dataUrl);
+        showToast('Logo berhasil diperbarui.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      localStorage.removeItem('spmb_logo');
+      document.getElementById('logoUploadInput').value = '';
+      applyLogo(null);
+      showToast('Logo dihapus.');
+    }
+
+    (function initLogo() {
+      const savedLogo = localStorage.getItem('spmb_logo');
+      if (savedLogo) applyLogo(savedLogo);
     })();
 
     function showToast(msg) {
