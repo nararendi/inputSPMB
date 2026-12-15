@@ -711,17 +711,23 @@
         <!-- PAGE: DATA SISWA -->
         <div id="page-data" class="card hidden">
           <div class="toolbar">
-            <input type="text" id="searchInput" placeholder="Cari nama / NISN / sekolah..." oninput="renderTable()" />
-            <select id="filterJurusan" onchange="renderTable()">
+            <input type="text" id="searchInput" placeholder="Cari nama / NISN / sekolah..." oninput="currentPage=1;renderTable()" />
+            <select id="filterJurusan" onchange="currentPage=1;renderTable()">
               <option value="">Semua Jurusan</option>
               <option value="Rekayasa Perangkat Lunak (RPL)">RPL</option>
               <option value="Teknik Sepeda Motor (TSM)">TSM</option>
               <option value="Teknik Kendaraan Ringan (TKR)">TKR</option>
             </select>
-            <select id="filterStatus" onchange="renderTable()">
+            <select id="filterStatus" onchange="currentPage=1;renderTable()">
               <option value="">Semua Status</option>
               <option value="Lengkap">Lengkap</option>
               <option value="Pending">Pending</option>
+            </select>
+            <select id="pageSizeSelect" onchange="currentPage=1;renderTable()" title="Jumlah data per halaman">
+              <option value="10" selected>10 data</option>
+              <option value="25">25 data</option>
+              <option value="50">50 data</option>
+              <option value="100">100 data</option>
             </select>
             <button class="btn btn-secondary" onclick="loadSiswa()">Muat Ulang</button>
           </div>
@@ -742,6 +748,14 @@
               </thead>
               <tbody id="siswaTableBody"></tbody>
             </table>
+          </div>
+
+          <div id="paginationBar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-size:13px;color:var(--muted);">
+            <span id="paginationInfo"></span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-secondary btn-sm" id="btnPrevPage" onclick="changePage(-1)">‹ Prev</button>
+              <button class="btn btn-secondary btn-sm" id="btnNextPage" onclick="changePage(1)">Next ›</button>
+            </div>
           </div>
         </div>
 
@@ -805,6 +819,7 @@
     let siswaData = [];
     let usersData = [];
     let currentUser = null;
+    let currentPage = 1;
 
     const PAGE_TITLES = {
       dashboard: 'Dashboard',
@@ -953,10 +968,16 @@
       }).join('');
     }
 
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+    }
+
     function renderTable() {
       const q = document.getElementById('searchInput').value.toLowerCase();
       const jur = document.getElementById('filterJurusan').value;
       const st = document.getElementById('filterStatus').value;
+      const pageSize = parseInt(document.getElementById('pageSizeSelect').value, 10) || 10;
 
       const filtered = siswaData.filter(s => {
         const matchQ = !q ||
@@ -968,15 +989,29 @@
         return matchQ && matchJ && matchS;
       });
 
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+      document.getElementById('paginationInfo').textContent = total === 0
+        ? '0 data'
+        : `Menampilkan ${startIdx + 1}–${Math.min(startIdx + pageSize, total)} dari ${total} data (Halaman ${currentPage}/${totalPages})`;
+      document.getElementById('btnPrevPage').disabled = currentPage <= 1;
+      document.getElementById('btnNextPage').disabled = currentPage >= totalPages;
+
       const tbody = document.getElementById('siswaTableBody');
-      if (filtered.length === 0) {
+      if (pageRows.length === 0) {
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;">Tidak ada data</td></tr>';
         return;
       }
 
-      tbody.innerHTML = filtered.map((s, idx) => `
+      tbody.innerHTML = pageRows.map((s, idx) => `
         <tr>
-          <td>${idx + 1}</td>
+          <td>${startIdx + idx + 1}</td>
           <td>${s.nisn || '-'}</td>
           <td><strong>${s.nama || '-'}</strong></td>
           <td>${s.gender === 'Laki-laki' ? 'L' : 'P'}</td>
