@@ -891,20 +891,21 @@
             <div class="grid">
               <div class="field">
                 <label for="kelas">Kelas <span class="req">*</span></label>
-                <select id="kelas" name="kelas" required>
-                  <option value="Kelas X (Sepuluh)">Kelas X (Sepuluh)</option>
-                  <option value="Kelas XI (Sebelas)">Kelas XI (Sebelas)</option>
-                  <option value="Kelas XII (Dua Belas)">Kelas XII (Dua Belas)</option>
-                </select>
+                <input type="text" id="kelas" name="kelas" list="list_kelas" value="Kelas X (Sepuluh)" required placeholder="Ketik atau pilih Kelas..." autocomplete="off" />
+                <datalist id="list_kelas">
+                  <option value="Kelas X (Sepuluh)"></option>
+                  <option value="Kelas XI (Sebelas)"></option>
+                  <option value="Kelas XII (Dua Belas)"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="jurusan">Jurusan <span class="req">*</span></label>
-                <select id="jurusan" name="jurusan" required>
-                  <option value="">-- Pilih Jurusan --</option>
-                  <option value="Rekayasa Perangkat Lunak (RPL)">Rekayasa Perangkat Lunak (RPL)</option>
-                  <option value="Teknik Sepeda Motor (TSM)">Teknik Sepeda Motor (TSM)</option>
-                  <option value="Teknik Kendaraan Ringan (TKR)">Teknik Kendaraan Ringan (TKR)</option>
-                </select>
+                <input type="text" id="jurusan" name="jurusan" list="list_jurusan" required placeholder="Ketik atau pilih Jurusan..." autocomplete="off" />
+                <datalist id="list_jurusan">
+                  <option value="Rekayasa Perangkat Lunak (RPL)"></option>
+                  <option value="Teknik Sepeda Motor (TSM)"></option>
+                  <option value="Teknik Kendaraan Ringan (TKR)"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="asal_sekolah">Asal Sekolah</label>
@@ -912,10 +913,11 @@
               </div>
               <div class="field">
                 <label for="status_berkas">Status Berkas <span class="req">*</span></label>
-                <select id="status_berkas" name="status_berkas" required>
-                  <option value="Lengkap">Lengkap</option>
-                  <option value="Pending">Pending</option>
-                </select>
+                <input type="text" id="status_berkas" name="status_berkas" list="list_status_berkas" value="Lengkap" required placeholder="Ketik atau pilih Status..." autocomplete="off" />
+                <datalist id="list_status_berkas">
+                  <option value="Lengkap"></option>
+                  <option value="Pending"></option>
+                </datalist>
               </div>
             </div>
 
@@ -939,10 +941,11 @@
               </div>
               <div class="field">
                 <label for="gender">Jenis Kelamin <span class="req">*</span></label>
-                <select id="gender" name="gender" required>
-                  <option value="Laki-laki">Laki-laki</option>
-                  <option value="Perempuan">Perempuan</option>
-                </select>
+                <input type="text" id="gender" name="gender" list="list_gender" value="Laki-laki" required placeholder="Ketik atau pilih..." autocomplete="off" />
+                <datalist id="list_gender">
+                  <option value="Laki-laki"></option>
+                  <option value="Perempuan"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="tempat_lahir">Tempat Lahir</label>
@@ -955,14 +958,15 @@
               </div>
               <div class="field">
                 <label for="agama">Agama</label>
-                <select id="agama" name="agama">
-                  <option value="Islam">Islam</option>
-                  <option value="Kristen">Kristen</option>
-                  <option value="Katolik">Katolik</option>
-                  <option value="Hindu">Hindu</option>
-                  <option value="Buddha">Buddha</option>
-                  <option value="Konghucu">Konghucu</option>
-                </select>
+                <input type="text" id="agama" name="agama" list="list_agama" value="Islam" placeholder="Ketik atau pilih Agama..." autocomplete="off" />
+                <datalist id="list_agama">
+                  <option value="Islam"></option>
+                  <option value="Kristen"></option>
+                  <option value="Katolik"></option>
+                  <option value="Hindu"></option>
+                  <option value="Buddha"></option>
+                  <option value="Konghucu"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="no_hp_siswa">No. HP Siswa</label>
@@ -990,16 +994,17 @@
               </div>
               <div class="field">
                 <label for="ukuran_seragam">Ukuran Seragam</label>
-                <select id="ukuran_seragam" name="ukuran_seragam">
-                  <option value="-">-</option>
-                  <option value="S">S</option>
-                  <option value="M">M</option>
-                  <option value="L">L</option>
-                  <option value="XL">XL</option>
-                  <option value="XXL">XXL</option>
-                  <option value="XXXL">XXXL</option>
-                  <option value="4XL">4XL</option>
-                </select>
+                <input type="text" id="ukuran_seragam" name="ukuran_seragam" list="list_ukuran_seragam" placeholder="Ketik atau pilih Ukuran..." autocomplete="off" />
+                <datalist id="list_ukuran_seragam">
+                  <option value="-"></option>
+                  <option value="S"></option>
+                  <option value="M"></option>
+                  <option value="L"></option>
+                  <option value="XL"></option>
+                  <option value="XXL"></option>
+                  <option value="XXXL"></option>
+                  <option value="4XL"></option>
+                </datalist>
               </div>
             </div>
 
@@ -1055,38 +1060,42 @@
               </div>
               <div class="field">
                 <label for="pendidikan_ayah">Pendidikan Ayah</label>
-                <select id="pendidikan_ayah" name="pendidikan_ayah">
-                  <option value="-">-</option>
-                  <option value="SD">SD</option>
-                  <option value="SMP">SMP</option>
-                  <option value="SMA/SMK">SMA/SMK</option>
-                  <option value="D3">D3</option>
-                  <option value="S1">S1</option>
-                  <option value="S2">S2</option>
-                  <option value="S3">S3</option>
-                </select>
+                <input type="text" id="pendidikan_ayah" name="pendidikan_ayah" list="list_pendidikan" placeholder="Ketik atau pilih Pendidikan..." autocomplete="off" />
+                <datalist id="list_pendidikan">
+                  <option value="-"></option>
+                  <option value="SD"></option>
+                  <option value="SMP"></option>
+                  <option value="SMA/SMK"></option>
+                  <option value="D3"></option>
+                  <option value="S1"></option>
+                  <option value="S2"></option>
+                  <option value="S3"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="pekerjaan_ayah">Pekerjaan Ayah</label>
-                <select id="pekerjaan_ayah" name="pekerjaan_ayah">
-                  <option value="-">-</option>
-                  <option value="KARYAWAN SWASTA">Karyawan Swasta</option>
-                  <option value="PNS/TNI/POLRI">PNS/TNI/Polri</option>
-                  <option value="BURUH HARIAN LEPAS">Buruh Harian Lepas</option>
-                  <option value="WIRASWASTA">Wiraswasta</option>
-                  <option value="TIDAK BEKERJA">Tidak Bekerja</option>
-                  <option value="MENINGGAL DUNIA">Meninggal Dunia</option>
-                </select>
+                <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah" list="list_pekerjaan_ayah" placeholder="Ketik atau pilih Pekerjaan..." autocomplete="off" />
+                <datalist id="list_pekerjaan_ayah">
+                  <option value="-"></option>
+                  <option value="KARYAWAN SWASTA"></option>
+                  <option value="PNS/TNI/POLRI"></option>
+                  <option value="GURU"></option>
+                  <option value="BURUH HARIAN LEPAS"></option>
+                  <option value="WIRASWASTA"></option>
+                  <option value="TIDAK BEKERJA"></option>
+                  <option value="MENINGGAL DUNIA"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="penghasilan_ayah">Penghasilan Ayah</label>
-                <select id="penghasilan_ayah" name="penghasilan_ayah">
-                  <option value="-">-</option>
-                  <option value="< 1 Juta">&lt; 1 Juta</option>
-                  <option value="1 - 3 Juta">1 - 3 Juta</option>
-                  <option value="3 - 5 Juta">3 - 5 Juta</option>
-                  <option value="> 5 Juta">&gt; 5 Juta</option>
-                </select>
+                <input type="text" id="penghasilan_ayah" name="penghasilan_ayah" list="list_penghasilan" placeholder="Ketik atau pilih Penghasilan..." autocomplete="off" />
+                <datalist id="list_penghasilan">
+                  <option value="-"></option>
+                  <option value="< 1 Juta"></option>
+                  <option value="1 - 3 Juta"></option>
+                  <option value="3 - 5 Juta"></option>
+                  <option value="> 5 Juta"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="no_hp_ayah">No. HP Ayah</label>
@@ -1110,39 +1119,26 @@
               </div>
               <div class="field">
                 <label for="pendidikan_ibu">Pendidikan Ibu</label>
-                <select id="pendidikan_ibu" name="pendidikan_ibu">
-                  <option value="-">-</option>
-                  <option value="SD">SD</option>
-                  <option value="SMP">SMP</option>
-                  <option value="SMA/SMK">SMA/SMK</option>
-                  <option value="D3">D3</option>
-                  <option value="S1">S1</option>
-                  <option value="S2">S2</option>
-                  <option value="S3">S3</option>
-                </select>
+                <input type="text" id="pendidikan_ibu" name="pendidikan_ibu" list="list_pendidikan" placeholder="Ketik atau pilih Pendidikan..." autocomplete="off" />
               </div>
               <div class="field">
                 <label for="pekerjaan_ibu">Pekerjaan Ibu</label>
-                <select id="pekerjaan_ibu" name="pekerjaan_ibu">
-                  <option value="MENGURUS RUMAH TANGGA">Mengurus Rumah Tangga</option>
-                  <option value="KARYAWAN SWASTA">Karyawan Swasta</option>
-                  <option value="PNS/TNI/POLRI">PNS/TNI/Polri</option>
-                  <option value="BURUH HARIAN LEPAS">Buruh Harian Lepas</option>
-                  <option value="WIRASWASTA">Wiraswasta</option>
-                  <option value="TIDAK BEKERJA">Tidak Bekerja</option>
-                  <option value="MENINGGAL DUNIA">Meninggal Dunia</option>
-                  <option value="-">-</option>
-                </select>
+                <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu" list="list_pekerjaan_ibu" value="MENGURUS RUMAH TANGGA" placeholder="Ketik atau pilih Pekerjaan..." autocomplete="off" />
+                <datalist id="list_pekerjaan_ibu">
+                  <option value="MENGURUS RUMAH TANGGA"></option>
+                  <option value="KARYAWAN SWASTA"></option>
+                  <option value="PNS/TNI/POLRI"></option>
+                  <option value="GURU"></option>
+                  <option value="BURUH HARIAN LEPAS"></option>
+                  <option value="WIRASWASTA"></option>
+                  <option value="TIDAK BEKERJA"></option>
+                  <option value="MENINGGAL DUNIA"></option>
+                  <option value="-"></option>
+                </datalist>
               </div>
               <div class="field">
                 <label for="penghasilan_ibu">Penghasilan Ibu</label>
-                <select id="penghasilan_ibu" name="penghasilan_ibu">
-                  <option value="-">-</option>
-                  <option value="< 1 Juta">&lt; 1 Juta</option>
-                  <option value="1 - 3 Juta">1 - 3 Juta</option>
-                  <option value="3 - 5 Juta">3 - 5 Juta</option>
-                  <option value="> 5 Juta">&gt; 5 Juta</option>
-                </select>
+                <input type="text" id="penghasilan_ibu" name="penghasilan_ibu" list="list_penghasilan" placeholder="Ketik atau pilih Penghasilan..." autocomplete="off" />
               </div>
               <div class="field">
                 <label for="no_hp_ibu">No. HP Ibu</label>
