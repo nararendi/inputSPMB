@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sistem Input Data SPMB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #4f46e5;
@@ -23,10 +26,11 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -76,6 +80,7 @@
     body.theme-dark th { background: #0f172a; }
     body.theme-dark td,
     body.theme-dark th,
+    body.theme-dark .table-wrap,
     body.theme-dark .modal-header,
     body.theme-dark .modal-footer,
     body.theme-dark .topbar,
@@ -86,6 +91,11 @@
       background: #0f172a;
       color: #f1f5f9;
       border-color: #334155;
+    }
+    body.theme-dark input:focus,
+    body.theme-dark select:focus,
+    body.theme-dark textarea:focus {
+      background: #0b1120;
     }
     body.theme-dark .btn-secondary { background: #334155; color: #f1f5f9; }
     body.theme-dark .login-wrap { background: linear-gradient(135deg, #090d16 0%, #0f172a 100%); }
@@ -230,6 +240,9 @@
       min-width: 0;
     }
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: var(--card);
       border-bottom: 1px solid #e2e8f0;
       padding: 14px 24px;
@@ -351,27 +364,30 @@
     label .req { color: var(--danger); }
     input, select, textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 9px;
       font-size: 14px;
       font-family: inherit;
-      background: #fff;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #f8fafc;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
+      background: #fff;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
     }
 
     /* Buttons */
     .btn {
       padding: 9px 16px;
       border: none;
-      border-radius: 7px;
+      border-radius: 9px;
       font-size: 14px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -401,15 +417,29 @@
       margin-bottom: 16px;
     }
     .toolbar input, .toolbar select { width: auto; min-width: 180px; }
-    .table-wrap { overflow-x: auto; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       white-space: nowrap;
     }
-    th { background: #f8fafc; font-weight: 700; color: var(--dark); }
+    tbody tr { transition: background-color 0.15s ease; }
+    tbody tr:hover { background: rgba(79, 70, 229, 0.03); }
+    tbody tr:last-child td { border-bottom: none; }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
     .badge {
       padding: 3px 8px;
       border-radius: 999px;
@@ -1065,7 +1095,7 @@
     }
 
     function switchPage(page) {
-      localStorage.setItem('spmb_page', page);
+      sessionStorage.setItem('spmb_page', page);
       ['dashboard', 'input', 'data', 'setting'].forEach(p => {
         const el = document.getElementById('page-' + p);
         const isActive = p === page;
@@ -1140,7 +1170,7 @@
         const res = await runGas('loginUser', username, password);
         if (res.success) {
           currentUser = res.user;
-          localStorage.setItem('spmb_user', JSON.stringify(currentUser));
+          sessionStorage.setItem('spmb_user', JSON.stringify(currentUser));
           document.getElementById('userFullname').textContent = currentUser.fullname;
           document.getElementById('userRole').textContent = currentUser.role;
           document.getElementById('loginView').classList.add('hidden');
@@ -1160,29 +1190,29 @@
 
     function logout() {
       currentUser = null;
-      localStorage.removeItem('spmb_user');
-      localStorage.removeItem('spmb_page');
+      sessionStorage.removeItem('spmb_user');
+      sessionStorage.removeItem('spmb_page');
       document.getElementById('loginPassword').value = '';
       document.getElementById('appView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     }
 
-    // Pulihkan sesi login & halaman terakhir saat refresh
+    // Pulihkan sesi hanya selama tab/browser masih terbuka; buka baru tetap ke Login
     (function initSession() {
       try {
-        const savedUser = localStorage.getItem('spmb_user');
+        const savedUser = sessionStorage.getItem('spmb_user');
         if (savedUser) {
           currentUser = JSON.parse(savedUser);
           document.getElementById('userFullname').textContent = currentUser.fullname || '-';
           document.getElementById('userRole').textContent = currentUser.role || '-';
           document.getElementById('loginView').classList.add('hidden');
           document.getElementById('appView').classList.remove('hidden');
-          const savedPage = localStorage.getItem('spmb_page') || 'dashboard';
+          const savedPage = sessionStorage.getItem('spmb_page') || 'dashboard';
           switchPage(savedPage);
           loadSiswa();
         }
       } catch (e) {
-        localStorage.removeItem('spmb_user');
+        sessionStorage.removeItem('spmb_user');
       }
     })();
 
