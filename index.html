@@ -1019,27 +1019,23 @@
               </div>
               <div class="field">
                 <label for="provinsi">Provinsi</label>
-                <select id="provinsi" name="provinsi" onchange="onProvinsiChange()">
-                  <option value="">-- Memuat Provinsi... --</option>
-                </select>
+                <input type="text" id="provinsi" name="provinsi" list="list_provinsi" value="JAWA BARAT" placeholder="Ketik atau pilih Provinsi..." onchange="onProvinsiChange()" oninput="onProvinsiChange()" autocomplete="off" />
+                <datalist id="list_provinsi"></datalist>
               </div>
               <div class="field">
                 <label for="kab_kota">Kabupaten / Kota</label>
-                <select id="kab_kota" name="kab_kota" onchange="onKabKotaChange()">
-                  <option value="">-- Pilih Kab/Kota --</option>
-                </select>
+                <input type="text" id="kab_kota" name="kab_kota" list="list_kab_kota" placeholder="Ketik atau pilih Kab/Kota..." onchange="onKabKotaChange()" oninput="onKabKotaChange()" autocomplete="off" />
+                <datalist id="list_kab_kota"></datalist>
               </div>
               <div class="field">
                 <label for="kecamatan">Kecamatan</label>
-                <select id="kecamatan" name="kecamatan" onchange="onKecamatanChange()">
-                  <option value="">-- Pilih Kecamatan --</option>
-                </select>
+                <input type="text" id="kecamatan" name="kecamatan" list="list_kecamatan" placeholder="Ketik atau pilih Kecamatan..." onchange="onKecamatanChange()" oninput="onKecamatanChange()" autocomplete="off" />
+                <datalist id="list_kecamatan"></datalist>
               </div>
               <div class="field">
                 <label for="kelurahan">Kelurahan / Desa</label>
-                <select id="kelurahan" name="kelurahan">
-                  <option value="">-- Pilih Kelurahan/Desa --</option>
-                </select>
+                <input type="text" id="kelurahan" name="kelurahan" list="list_kelurahan" placeholder="Ketik atau pilih Kelurahan/Desa..." autocomplete="off" />
+                <datalist id="list_kelurahan"></datalist>
               </div>
             </div>
 
@@ -1837,6 +1833,7 @@
     // =========================================================================
     const WILAYAH_API = 'https://www.emsifa.com/api-wilayah-indonesia/api';
     const wilayahCache = {};
+    const wilayahLists = { prov: [], kab: [], kec: [], kel: [] };
 
     async function fetchWilayah(path) {
       if (wilayahCache[path]) return wilayahCache[path];
@@ -1847,32 +1844,29 @@
       return data;
     }
 
-    function fillWilayahSelect(el, items, placeholder, selectedName) {
-      el.innerHTML = `<option value="">${placeholder}</option>` +
-        items.map(item => `<option value="${item.name}" data-id="${item.id}">${item.name}</option>`).join('');
+    function fillWilayahDatalist(listId, inputEl, items, selectedName) {
+      document.getElementById(listId).innerHTML = items
+        .map(item => `<option value="${item.name}"></option>`)
+        .join('');
       if (selectedName) {
-        const target = String(selectedName).trim().toUpperCase();
-        const match = Array.from(el.options).find(o => o.value.toUpperCase() === target);
-        if (match) {
-          el.value = match.value;
-          return match.dataset.id;
-        }
-        el.add(new Option(target, target));
-        el.value = target;
+        inputEl.value = String(selectedName).trim().toUpperCase();
       }
-      return '';
+      const target = String(inputEl.value || '').trim().toUpperCase();
+      const found = items.find(i => i.name.toUpperCase() === target);
+      return found ? found.id : '';
     }
 
     async function loadProvinsi(selectedProv = 'JAWA BARAT') {
       const provEl = document.getElementById('provinsi');
       try {
         const list = await fetchWilayah('provinces.json');
-        const provId = fillWilayahSelect(provEl, list, '-- Pilih Provinsi --', selectedProv);
+        wilayahLists.prov = list;
+        const provId = fillWilayahDatalist('list_provinsi', provEl, list, selectedProv);
         if (provId) {
           await onProvinsiChange(null, null, null);
         }
       } catch (e) {
-        provEl.innerHTML = '<option value="JAWA BARAT">JAWA BARAT</option>';
+        provEl.value = selectedProv || 'JAWA BARAT';
       }
     }
 
@@ -1882,24 +1876,33 @@
       const kecEl = document.getElementById('kecamatan');
       const kelEl = document.getElementById('kelurahan');
 
-      const opt = provEl.selectedOptions[0];
-      const provId = opt ? opt.dataset.id : '';
-      kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
-      kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
-      if (!provId) {
-        kabEl.innerHTML = '<option value="">-- Pilih Kab/Kota --</option>';
+      const target = String(provEl.value || '').trim().toUpperCase();
+      const found = wilayahLists.prov.find(i => i.name.toUpperCase() === target);
+      if (!found) {
+        if (selectedKab === null) {
+          wilayahLists.kab = [];
+          document.getElementById('list_kab_kota').innerHTML = '';
+        }
         return;
       }
 
-      kabEl.innerHTML = '<option value="">Memuat Kab/Kota...</option>';
+      if (selectedKab === null) {
+        kabEl.value = '';
+        kecEl.value = '';
+        kelEl.value = '';
+        document.getElementById('list_kecamatan').innerHTML = '';
+        document.getElementById('list_kelurahan').innerHTML = '';
+      }
+
       try {
-        const list = await fetchWilayah(`regencies/${provId}.json`);
-        const kabId = fillWilayahSelect(kabEl, list, '-- Pilih Kab/Kota --', selectedKab);
+        const list = await fetchWilayah(`regencies/${found.id}.json`);
+        wilayahLists.kab = list;
+        const kabId = fillWilayahDatalist('list_kab_kota', kabEl, list, selectedKab);
         if (kabId && (selectedKec || selectedKel)) {
           await onKabKotaChange(selectedKec, selectedKel);
         }
       } catch (e) {
-        kabEl.innerHTML = '<option value="">-- Pilih Kab/Kota --</option>';
+        // ignore network error
       }
     }
 
@@ -1908,23 +1911,31 @@
       const kecEl = document.getElementById('kecamatan');
       const kelEl = document.getElementById('kelurahan');
 
-      const opt = kabEl.selectedOptions[0];
-      const kabId = opt ? opt.dataset.id : '';
-      kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
-      if (!kabId) {
-        kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+      const target = String(kabEl.value || '').trim().toUpperCase();
+      const found = wilayahLists.kab.find(i => i.name.toUpperCase() === target);
+      if (!found) {
+        if (selectedKec === null) {
+          wilayahLists.kec = [];
+          document.getElementById('list_kecamatan').innerHTML = '';
+        }
         return;
       }
 
-      kecEl.innerHTML = '<option value="">Memuat Kecamatan...</option>';
+      if (selectedKec === null) {
+        kecEl.value = '';
+        kelEl.value = '';
+        document.getElementById('list_kelurahan').innerHTML = '';
+      }
+
       try {
-        const list = await fetchWilayah(`districts/${kabId}.json`);
-        const kecId = fillWilayahSelect(kecEl, list, '-- Pilih Kecamatan --', selectedKec);
+        const list = await fetchWilayah(`districts/${found.id}.json`);
+        wilayahLists.kec = list;
+        const kecId = fillWilayahDatalist('list_kecamatan', kecEl, list, selectedKec);
         if (kecId && selectedKel) {
           await onKecamatanChange(selectedKel);
         }
       } catch (e) {
-        kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+        // ignore network error
       }
     }
 
@@ -1932,19 +1943,26 @@
       const kecEl = document.getElementById('kecamatan');
       const kelEl = document.getElementById('kelurahan');
 
-      const opt = kecEl.selectedOptions[0];
-      const kecId = opt ? opt.dataset.id : '';
-      if (!kecId) {
-        kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
+      const target = String(kecEl.value || '').trim().toUpperCase();
+      const found = wilayahLists.kec.find(i => i.name.toUpperCase() === target);
+      if (!found) {
+        if (selectedKel === null) {
+          wilayahLists.kel = [];
+          document.getElementById('list_kelurahan').innerHTML = '';
+        }
         return;
       }
 
-      kelEl.innerHTML = '<option value="">Memuat Kelurahan/Desa...</option>';
+      if (selectedKel === null) {
+        kelEl.value = '';
+      }
+
       try {
-        const list = await fetchWilayah(`villages/${kecId}.json`);
-        fillWilayahSelect(kelEl, list, '-- Pilih Kelurahan/Desa --', selectedKel);
+        const list = await fetchWilayah(`villages/${found.id}.json`);
+        wilayahLists.kel = list;
+        fillWilayahDatalist('list_kelurahan', kelEl, list, selectedKel);
       } catch (e) {
-        kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
+        // ignore network error
       }
     }
 
