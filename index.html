@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sistem Input Data SPMB</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --primary: #4f46e5;
@@ -23,7 +25,11 @@
       --danger: #ef4444;
       --sidebar-w: 245px;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -39,15 +45,29 @@
       --primary: #059669;
       --primary-hover: #047857;
     }
-    body.theme-emerald .sidebar { background: #064e3b; }
-    body.theme-emerald .nav-item.active { background: #059669; box-shadow: none; }
+
+    body.theme-emerald .sidebar {
+      background: #064e3b;
+    }
+
+    body.theme-emerald .nav-item.active {
+      background: #059669;
+      box-shadow: none;
+    }
 
     body.theme-ocean {
       --primary: #0284c7;
       --primary-hover: #0369a1;
     }
-    body.theme-ocean .sidebar { background: #0c4a6e; }
-    body.theme-ocean .nav-item.active { background: #0284c7; box-shadow: none; }
+
+    body.theme-ocean .sidebar {
+      background: #0c4a6e;
+    }
+
+    body.theme-ocean .nav-item.active {
+      background: #0284c7;
+      box-shadow: none;
+    }
 
     body.theme-dark {
       --primary: #6366f1;
@@ -58,10 +78,12 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
     }
+
     body.theme-dark .sidebar {
       background: #1e293b;
       border-right: 1px solid #334155;
     }
+
     body.theme-dark .topbar,
     body.theme-dark .card,
     body.theme-dark .stat-card,
@@ -71,20 +93,30 @@
       border-color: #334155;
       color: #f1f5f9;
     }
+
     body.theme-dark .page-title,
     body.theme-dark .stat-value,
     body.theme-dark label,
     body.theme-dark .preview-val,
     body.theme-dark th,
-    body.theme-dark .modal-header h3 { color: #f8fafc; }
-    body.theme-dark th { background: #0f172a; }
+    body.theme-dark .modal-header h3 {
+      color: #f8fafc;
+    }
+
+    body.theme-dark th {
+      background: #0f172a;
+    }
+
     body.theme-dark td,
     body.theme-dark th,
     body.theme-dark .table-wrap,
     body.theme-dark .modal-header,
     body.theme-dark .modal-footer,
     body.theme-dark .topbar,
-    body.theme-dark .section-title { border-color: #334155; }
+    body.theme-dark .section-title {
+      border-color: #334155;
+    }
+
     body.theme-dark input,
     body.theme-dark select,
     body.theme-dark textarea {
@@ -92,14 +124,25 @@
       color: #f1f5f9;
       border-color: #334155;
     }
+
     body.theme-dark input:focus,
     body.theme-dark select:focus,
     body.theme-dark textarea:focus {
       background: #0b1120;
     }
-    body.theme-dark .btn-secondary { background: #334155; color: #f1f5f9; }
-    body.theme-dark .login-wrap { background: linear-gradient(135deg, #090d16 0%, #0f172a 100%); }
-    .hidden { display: none !important; }
+
+    body.theme-dark .btn-secondary {
+      background: #334155;
+      color: #f1f5f9;
+    }
+
+    body.theme-dark .login-wrap {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+    }
+
+    .hidden {
+      display: none !important;
+    }
 
     /* Login */
     .login-wrap {
@@ -110,6 +153,7 @@
       padding: 16px;
       background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #ecfeff 100%);
     }
+
     .login-card {
       background: var(--card);
       width: 100%;
@@ -119,14 +163,25 @@
       border: 1px solid rgba(226, 232, 240, 0.9);
       box-shadow: 0 20px 40px rgba(79, 70, 229, 0.08);
     }
-    .login-card h1 { margin: 0 0 6px; font-size: 22px; color: var(--dark); }
-    .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+
+    .login-card h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--dark);
+    }
+
+    .login-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
     /* App Shell with Sidebar */
     .app-shell {
       display: flex;
       min-height: 100vh;
     }
+
     .sidebar {
       width: var(--sidebar-w);
       background: #0f172a;
@@ -137,6 +192,7 @@
       transition: transform 0.25s ease;
       z-index: 100;
     }
+
     .sidebar-header {
       padding: 20px 18px;
       font-size: 18px;
@@ -146,6 +202,7 @@
       align-items: center;
       justify-content: space-between;
     }
+
     .sidebar-nav {
       padding: 12px 10px;
       display: flex;
@@ -153,6 +210,7 @@
       gap: 4px;
       flex: 1;
     }
+
     .nav-item {
       display: flex;
       align-items: center;
@@ -170,25 +228,33 @@
       width: 100%;
       transition: background 0.18s, color 0.18s, transform 0.1s;
     }
+
     .nav-item svg {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
       opacity: 0.85;
     }
+
     .nav-item:hover {
       background: rgba(255, 255, 255, 0.08);
       color: #f8fafc;
     }
+
     .nav-item.active {
       background: var(--primary);
       color: #fff;
       font-weight: 600;
     }
-    .nav-item.active svg { opacity: 1; }
+
+    .nav-item.active svg {
+      opacity: 1;
+    }
+
     .nav-item:focus-visible {
       box-shadow: 0 0 0 2px #60a5fa;
     }
+
     .nav-badge {
       margin-left: auto;
       background: rgba(255, 255, 255, 0.14);
@@ -198,10 +264,12 @@
       font-size: 11px;
       font-weight: 700;
     }
+
     .nav-item.active .nav-badge {
       background: rgba(255, 255, 255, 0.25);
       color: #fff;
     }
+
     .sidebar-close {
       background: rgba(255, 255, 255, 0.1);
       color: #cbd5e1;
@@ -215,18 +283,25 @@
       cursor: pointer;
       font-size: 16px;
     }
-    .sidebar-close:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+    .sidebar-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
     .sidebar-footer {
       padding: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 13px;
       color: #cbd5e1;
     }
+
     .sidebar-footer .user-name {
       font-weight: 700;
       color: #fff;
       margin-bottom: 2px;
     }
+
     .sidebar-footer .user-role {
       font-size: 12px;
       color: #94a3b8;
@@ -239,6 +314,7 @@
       flex-direction: column;
       min-width: 0;
     }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -251,11 +327,13 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .topbar-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
+
     .menu-toggle {
       display: none;
       background: var(--bg);
@@ -265,12 +343,14 @@
       font-size: 18px;
       cursor: pointer;
     }
+
     .page-title {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
       color: var(--dark);
     }
+
     .content {
       padding: 24px;
       max-width: 1200px;
@@ -286,25 +366,45 @@
         bottom: 0;
         transform: translateX(-100%);
       }
+
       .sidebar.open {
         transform: translateX(0);
       }
-      .menu-toggle, .sidebar-close {
+
+      .menu-toggle,
+      .sidebar-close {
         display: inline-flex;
       }
+
       .content {
         padding: 16px;
       }
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.96) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
+
     .page-animate {
       animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -318,12 +418,14 @@
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
       margin-bottom: 20px;
     }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 16px;
       margin-bottom: 20px;
     }
+
     .stat-card {
       background: var(--card);
       border-radius: 12px;
@@ -332,14 +434,32 @@
       border-left: 4px solid var(--primary);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     .stat-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
-    .stat-card.success { border-left-color: var(--success); }
-    .stat-card.warning { border-left-color: var(--warning); }
-    .stat-card .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .stat-card .stat-value { font-size: 28px; font-weight: 800; color: var(--dark); margin-top: 4px; }
+
+    .stat-card.success {
+      border-left-color: var(--success);
+    }
+
+    .stat-card.warning {
+      border-left-color: var(--warning);
+    }
+
+    .stat-card .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-card .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-top: 4px;
+    }
 
     /* Form */
     .section-title {
@@ -350,19 +470,46 @@
       padding-bottom: 8px;
       margin: 24px 0 16px;
     }
-    .section-title:first-child { margin-top: 0; }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
-    .col-span-2 { grid-column: span 2; }
-    @media (max-width: 640px) { .col-span-2 { grid-column: span 1; } }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    label { font-size: 13px; font-weight: 600; color: var(--dark); }
-    label .req { color: var(--danger); }
-    input, select, textarea {
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 640px) {
+      .col-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    label .req {
+      color: var(--danger);
+    }
+
+    input,
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -373,7 +520,10 @@
       color: var(--text);
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
-    input:focus, select:focus, textarea:focus {
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       background: #fff;
       border-color: var(--primary);
@@ -395,13 +545,40 @@
       gap: 6px;
       transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: #e2e8f0; color: var(--dark); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--dark);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
     .form-actions {
       display: flex;
       gap: 10px;
@@ -416,22 +593,45 @@
       gap: 10px;
       margin-bottom: 16px;
     }
-    .toolbar input, .toolbar select { width: auto; min-width: 180px; }
+
+    .toolbar input,
+    .toolbar select {
+      width: auto;
+      min-width: 180px;
+    }
+
     .table-wrap {
       overflow-x: auto;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td {
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
       padding: 12px 14px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       white-space: nowrap;
     }
-    tbody tr { transition: background-color 0.15s ease; }
-    tbody tr:hover { background: rgba(79, 70, 229, 0.03); }
-    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(79, 70, 229, 0.03);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
     th {
       background: #f8fafc;
       font-weight: 700;
@@ -440,14 +640,23 @@
       letter-spacing: 0.03em;
       color: var(--muted);
     }
+
     .badge {
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
     }
-    .badge-lengkap { background: #dcfce7; color: #166534; }
-    .badge-pending { background: #fef3c7; color: #92400e; }
+
+    .badge-lengkap {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
 
     /* Toast */
     .toast {
@@ -474,6 +683,7 @@
       padding: 16px;
       z-index: 1000;
     }
+
     .modal-card {
       background: var(--card);
       border-radius: 12px;
@@ -485,6 +695,7 @@
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
       animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .modal-header {
       padding: 16px 20px;
       border-bottom: 1px solid #e2e8f0;
@@ -492,11 +703,18 @@
       align-items: center;
       justify-content: space-between;
     }
-    .modal-header h3 { margin: 0; font-size: 17px; color: var(--dark); }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--dark);
+    }
+
     .modal-body {
       padding: 20px;
       overflow-y: auto;
     }
+
     .modal-footer {
       padding: 14px 20px;
       border-top: 1px solid #e2e8f0;
@@ -504,17 +722,33 @@
       justify-content: flex-end;
       gap: 10px;
     }
+
     .preview-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px 16px;
       margin-bottom: 16px;
     }
-    .preview-item { font-size: 13px; }
-    .preview-label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
-    .preview-val { color: var(--dark); font-weight: 600; word-break: break-word; }
+
+    .preview-item {
+      font-size: 13px;
+    }
+
+    .preview-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .preview-val {
+      color: var(--dark);
+      font-weight: 600;
+      word-break: break-word;
+    }
   </style>
 </head>
+
 <body>
 
   <!-- LOGIN VIEW -->
@@ -542,26 +776,47 @@
       <div class="sidebar-header">
         <div style="display:flex;align-items:center;gap:10px;">
           <img id="sidebarLogo" class="hidden" style="width:42px;height:42px;object-fit:contain;" alt="Logo" />
-          <span>SPMB Panel</span>
+          <span>Input Data SPMB</span>
         </div>
         <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Tutup menu">✕</button>
       </div>
       <nav class="sidebar-nav">
         <button class="nav-item active" id="nav-dashboard" onclick="switchPage('dashboard')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
           <span>Dashboard</span>
         </button>
         <button class="nav-item" id="nav-input" onclick="switchPage('input')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
           <span>Input SPMB</span>
         </button>
         <button class="nav-item" id="nav-data" onclick="switchPage('data')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
           <span>Data Siswa</span>
           <span class="nav-badge" id="totalSiswaBadge">0</span>
         </button>
         <button class="nav-item" id="nav-setting" onclick="switchPage('setting')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
           <span>Setting</span>
         </button>
       </nav>
@@ -670,7 +925,8 @@
                 <label for="nisn">NISN</label>
                 <div style="display:flex;gap:6px;">
                   <input type="text" id="nisn" name="nisn" placeholder="10 digit NISN" />
-                  <button type="button" class="btn btn-secondary btn-sm" id="btnCekNisn" onclick="validasiNisn()" style="white-space:nowrap;">Validasi</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnCekNisn" onclick="validasiNisn()"
+                    style="white-space:nowrap;">Validasi</button>
                 </div>
               </div>
               <div class="field">
@@ -694,7 +950,8 @@
               </div>
               <div class="field">
                 <label for="tgl_lahir">Tanggal Lahir</label>
-                <input type="text" id="tgl_lahir" name="tgl_lahir" placeholder="Contoh: 1/1/89 -> 1 Januari 1989" onblur="formatTglLahirInput(this)" />
+                <input type="text" id="tgl_lahir" name="tgl_lahir" placeholder="Contoh: 1/1/89 -> 1 Januari 1989"
+                  onblur="formatTglLahirInput(this)" />
               </div>
               <div class="field">
                 <label for="agama">Agama</label>
@@ -807,7 +1064,15 @@
               </div>
               <div class="field">
                 <label for="pekerjaan_ayah">Pekerjaan Ayah</label>
-                <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah" placeholder="Contoh: KARYAWAN SWASTA" />
+                <select id="pekerjaan_ayah" name="pekerjaan_ayah">
+                  <option value="-">-</option>
+                  <option value="KARYAWAN SWASTA">Karyawan Swasta</option>
+                  <option value="PNS/TNI/POLRI">PNS/TNI/Polri</option>
+                  <option value="BURUH HARIAN LEPAS">Buruh Harian Lepas</option>
+                  <option value="WIRASWASTA">Wiraswasta</option>
+                  <option value="TIDAK BEKERJA">Tidak Bekerja</option>
+                  <option value="MENINGGAL DUNIA">Meninggal Dunia</option>
+                </select>
               </div>
               <div class="field">
                 <label for="penghasilan_ayah">Penghasilan Ayah</label>
@@ -854,7 +1119,16 @@
               </div>
               <div class="field">
                 <label for="pekerjaan_ibu">Pekerjaan Ibu</label>
-                <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu" value="MENGURUS RUMAH TANGGA" />
+                <select id="pekerjaan_ibu" name="pekerjaan_ibu">
+                  <option value="MENGURUS RUMAH TANGGA">Mengurus Rumah Tangga</option>
+                  <option value="KARYAWAN SWASTA">Karyawan Swasta</option>
+                  <option value="PNS/TNI/POLRI">PNS/TNI/Polri</option>
+                  <option value="BURUH HARIAN LEPAS">Buruh Harian Lepas</option>
+                  <option value="WIRASWASTA">Wiraswasta</option>
+                  <option value="TIDAK BEKERJA">Tidak Bekerja</option>
+                  <option value="MENINGGAL DUNIA">Meninggal Dunia</option>
+                  <option value="-">-</option>
+                </select>
               </div>
               <div class="field">
                 <label for="penghasilan_ibu">Penghasilan Ibu</label>
@@ -882,7 +1156,8 @@
         <!-- PAGE: DATA SISWA -->
         <div id="page-data" class="card hidden">
           <div class="toolbar">
-            <input type="text" id="searchInput" placeholder="Cari nama / NISN / sekolah..." oninput="currentPage=1;renderTable()" />
+            <input type="text" id="searchInput" placeholder="Cari nama / NISN / sekolah..."
+              oninput="currentPage=1;renderTable()" />
             <select id="filterJurusan" onchange="currentPage=1;renderTable()">
               <option value="">Semua Jurusan</option>
               <option value="Rekayasa Perangkat Lunak (RPL)">RPL</option>
@@ -921,7 +1196,8 @@
             </table>
           </div>
 
-          <div id="paginationBar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-size:13px;color:var(--muted);">
+          <div id="paginationBar"
+            style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-size:13px;color:var(--muted);">
             <span id="paginationInfo"></span>
             <div style="display:flex;gap:8px;">
               <button class="btn btn-secondary btn-sm" id="btnPrevPage" onclick="changePage(-1)">‹ Prev</button>
@@ -935,7 +1211,8 @@
           <div class="card">
             <div class="section-title">Logo Aplikasi</div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-              <input type="file" id="logoUploadInput" accept="image/*" onchange="handleLogoUpload(event)" style="max-width:280px;" />
+              <input type="file" id="logoUploadInput" accept="image/*" onchange="handleLogoUpload(event)"
+                style="max-width:280px;" />
               <button type="button" class="btn btn-danger btn-sm" onclick="removeLogo()">Hapus Logo</button>
             </div>
           </div>
@@ -1423,8 +1700,18 @@
       if (!s) return;
       const form = document.getElementById('spmbForm');
       Object.keys(s).forEach(key => {
-        if (form.elements[key]) {
-          form.elements[key].value = s[key] === '-' ? '' : s[key];
+        const el = form.elements[key];
+        if (!el) return;
+        const val = s[key] || '';
+        if (el.tagName === 'SELECT') {
+          const targetVal = val || '-';
+          const exists = Array.from(el.options).some(opt => opt.value === targetVal);
+          if (!exists && targetVal !== '-') {
+            el.add(new Option(targetVal, targetVal));
+          }
+          el.value = exists || targetVal !== '-' ? targetVal : el.options[0].value;
+        } else {
+          el.value = val === '-' ? '' : val;
         }
       });
       switchPage('input');
@@ -1620,4 +1907,5 @@
     }
   </script>
 </body>
+
 </html>
