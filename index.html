@@ -1018,20 +1018,28 @@
                 <input type="text" id="rw" name="rw" placeholder="Contoh: 03" />
               </div>
               <div class="field">
-                <label for="kelurahan">Kelurahan / Desa</label>
-                <input type="text" id="kelurahan" name="kelurahan" />
-              </div>
-              <div class="field">
-                <label for="kecamatan">Kecamatan</label>
-                <input type="text" id="kecamatan" name="kecamatan" />
+                <label for="provinsi">Provinsi</label>
+                <select id="provinsi" name="provinsi" onchange="onProvinsiChange()">
+                  <option value="">-- Memuat Provinsi... --</option>
+                </select>
               </div>
               <div class="field">
                 <label for="kab_kota">Kabupaten / Kota</label>
-                <input type="text" id="kab_kota" name="kab_kota" placeholder="Contoh: KAB. BANDUNG" />
+                <select id="kab_kota" name="kab_kota" onchange="onKabKotaChange()">
+                  <option value="">-- Pilih Kab/Kota --</option>
+                </select>
               </div>
               <div class="field">
-                <label for="provinsi">Provinsi</label>
-                <input type="text" id="provinsi" name="provinsi" value="JAWA BARAT" />
+                <label for="kecamatan">Kecamatan</label>
+                <select id="kecamatan" name="kecamatan" onchange="onKecamatanChange()">
+                  <option value="">-- Pilih Kecamatan --</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kelurahan">Kelurahan / Desa</label>
+                <select id="kelurahan" name="kelurahan">
+                  <option value="">-- Pilih Kelurahan/Desa --</option>
+                </select>
               </div>
             </div>
 
@@ -1715,6 +1723,15 @@
         }
       });
       switchPage('input');
+      if (s.provinsi && s.provinsi !== '-') {
+        loadProvinsi(s.provinsi).then(() => {
+          onProvinsiChange(
+            s.kab_kota && s.kab_kota !== '-' ? s.kab_kota : null,
+            s.kecamatan && s.kecamatan !== '-' ? s.kecamatan : null,
+            s.kelurahan && s.kelurahan !== '-' ? s.kelurahan : null
+          );
+        });
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast('Mode edit: ' + s.nama);
     }
@@ -1815,9 +1832,128 @@
       }
     }
 
+    // =========================================================================
+    // SMART DROPDOWN WILAYAH INDONESIA (Provinsi -> Kab/Kota -> Kec -> Kel)
+    // =========================================================================
+    const WILAYAH_API = 'https://www.emsifa.com/api-wilayah-indonesia/api';
+    const wilayahCache = {};
+
+    async function fetchWilayah(path) {
+      if (wilayahCache[path]) return wilayahCache[path];
+      const res = await fetch(`${WILAYAH_API}/${path}`);
+      if (!res.ok) throw new Error('Gagal memuat data wilayah');
+      const data = await res.json();
+      wilayahCache[path] = data;
+      return data;
+    }
+
+    function fillWilayahSelect(el, items, placeholder, selectedName) {
+      el.innerHTML = `<option value="">${placeholder}</option>` +
+        items.map(item => `<option value="${item.name}" data-id="${item.id}">${item.name}</option>`).join('');
+      if (selectedName) {
+        const target = String(selectedName).trim().toUpperCase();
+        const match = Array.from(el.options).find(o => o.value.toUpperCase() === target);
+        if (match) {
+          el.value = match.value;
+          return match.dataset.id;
+        }
+        el.add(new Option(target, target));
+        el.value = target;
+      }
+      return '';
+    }
+
+    async function loadProvinsi(selectedProv = 'JAWA BARAT') {
+      const provEl = document.getElementById('provinsi');
+      try {
+        const list = await fetchWilayah('provinces.json');
+        const provId = fillWilayahSelect(provEl, list, '-- Pilih Provinsi --', selectedProv);
+        if (provId) {
+          await onProvinsiChange(null, null, null);
+        }
+      } catch (e) {
+        provEl.innerHTML = '<option value="JAWA BARAT">JAWA BARAT</option>';
+      }
+    }
+
+    async function onProvinsiChange(selectedKab = null, selectedKec = null, selectedKel = null) {
+      const provEl = document.getElementById('provinsi');
+      const kabEl = document.getElementById('kab_kota');
+      const kecEl = document.getElementById('kecamatan');
+      const kelEl = document.getElementById('kelurahan');
+
+      const opt = provEl.selectedOptions[0];
+      const provId = opt ? opt.dataset.id : '';
+      kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+      kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
+      if (!provId) {
+        kabEl.innerHTML = '<option value="">-- Pilih Kab/Kota --</option>';
+        return;
+      }
+
+      kabEl.innerHTML = '<option value="">Memuat Kab/Kota...</option>';
+      try {
+        const list = await fetchWilayah(`regencies/${provId}.json`);
+        const kabId = fillWilayahSelect(kabEl, list, '-- Pilih Kab/Kota --', selectedKab);
+        if (kabId && (selectedKec || selectedKel)) {
+          await onKabKotaChange(selectedKec, selectedKel);
+        }
+      } catch (e) {
+        kabEl.innerHTML = '<option value="">-- Pilih Kab/Kota --</option>';
+      }
+    }
+
+    async function onKabKotaChange(selectedKec = null, selectedKel = null) {
+      const kabEl = document.getElementById('kab_kota');
+      const kecEl = document.getElementById('kecamatan');
+      const kelEl = document.getElementById('kelurahan');
+
+      const opt = kabEl.selectedOptions[0];
+      const kabId = opt ? opt.dataset.id : '';
+      kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
+      if (!kabId) {
+        kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+        return;
+      }
+
+      kecEl.innerHTML = '<option value="">Memuat Kecamatan...</option>';
+      try {
+        const list = await fetchWilayah(`districts/${kabId}.json`);
+        const kecId = fillWilayahSelect(kecEl, list, '-- Pilih Kecamatan --', selectedKec);
+        if (kecId && selectedKel) {
+          await onKecamatanChange(selectedKel);
+        }
+      } catch (e) {
+        kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+      }
+    }
+
+    async function onKecamatanChange(selectedKel = null) {
+      const kecEl = document.getElementById('kecamatan');
+      const kelEl = document.getElementById('kelurahan');
+
+      const opt = kecEl.selectedOptions[0];
+      const kecId = opt ? opt.dataset.id : '';
+      if (!kecId) {
+        kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
+        return;
+      }
+
+      kelEl.innerHTML = '<option value="">Memuat Kelurahan/Desa...</option>';
+      try {
+        const list = await fetchWilayah(`villages/${kecId}.json`);
+        fillWilayahSelect(kelEl, list, '-- Pilih Kelurahan/Desa --', selectedKel);
+      } catch (e) {
+        kelEl.innerHTML = '<option value="">-- Pilih Kelurahan/Desa --</option>';
+      }
+    }
+
+    loadProvinsi('JAWA BARAT');
+
     function resetForm() {
       document.getElementById('spmbForm').reset();
       document.getElementById('id').value = '';
+      loadProvinsi('JAWA BARAT');
     }
 
     // =========================================================================
