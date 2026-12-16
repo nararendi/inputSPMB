@@ -807,7 +807,7 @@
             <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
             <path d="M16 3.13a4 4 0 0 1 0 7.75" />
           </svg>
-          <span>Data Siswa</span>
+          <span>Rekap Data Siswa</span>
           <span class="nav-badge" id="totalSiswaBadge">0</span>
         </button>
         <button class="nav-item" id="nav-setting" onclick="switchPage('setting')">
@@ -891,7 +891,8 @@
             <div class="grid">
               <div class="field">
                 <label for="kelas">Kelas <span class="req">*</span></label>
-                <input type="text" id="kelas" name="kelas" list="list_kelas" value="Kelas X (Sepuluh)" required placeholder="Ketik atau pilih Kelas..." autocomplete="off" />
+                <input type="text" id="kelas" name="kelas" list="list_kelas" value="Kelas X (Sepuluh)" required
+                  placeholder="Ketik atau pilih Kelas..." autocomplete="off" />
                 <datalist id="list_kelas">
                   <option value="Kelas X (Sepuluh)"></option>
                   <option value="Kelas XI (Sebelas)"></option>
@@ -900,7 +901,8 @@
               </div>
               <div class="field">
                 <label for="jurusan">Jurusan <span class="req">*</span></label>
-                <input type="text" id="jurusan" name="jurusan" list="list_jurusan" required placeholder="Ketik atau pilih Jurusan..." autocomplete="off" />
+                <input type="text" id="jurusan" name="jurusan" list="list_jurusan" required
+                  placeholder="Ketik atau pilih Jurusan..." autocomplete="off" />
                 <datalist id="list_jurusan">
                   <option value="Rekayasa Perangkat Lunak (RPL)"></option>
                   <option value="Teknik Sepeda Motor (TSM)"></option>
@@ -913,7 +915,8 @@
               </div>
               <div class="field">
                 <label for="status_berkas">Status Berkas <span class="req">*</span></label>
-                <input type="text" id="status_berkas" name="status_berkas" list="list_status_berkas" value="Lengkap" required placeholder="Ketik atau pilih Status..." autocomplete="off" />
+                <input type="text" id="status_berkas" name="status_berkas" list="list_status_berkas" value="Lengkap"
+                  required placeholder="Ketik atau pilih Status..." autocomplete="off" />
                 <datalist id="list_status_berkas">
                   <option value="Lengkap"></option>
                   <option value="Pending"></option>
@@ -941,7 +944,8 @@
               </div>
               <div class="field">
                 <label for="gender">Jenis Kelamin <span class="req">*</span></label>
-                <input type="text" id="gender" name="gender" list="list_gender" value="Laki-laki" required placeholder="Ketik atau pilih..." autocomplete="off" />
+                <input type="text" id="gender" name="gender" list="list_gender" value="Laki-laki" required
+                  placeholder="Ketik atau pilih..." autocomplete="off" />
                 <datalist id="list_gender">
                   <option value="Laki-laki"></option>
                   <option value="Perempuan"></option>
@@ -958,7 +962,8 @@
               </div>
               <div class="field">
                 <label for="agama">Agama</label>
-                <input type="text" id="agama" name="agama" list="list_agama" value="Islam" placeholder="Ketik atau pilih Agama..." autocomplete="off" />
+                <input type="text" id="agama" name="agama" list="list_agama" value="Islam"
+                  placeholder="Ketik atau pilih Agama..." autocomplete="off" />
                 <datalist id="list_agama">
                   <option value="Islam"></option>
                   <option value="Kristen"></option>
@@ -994,7 +999,8 @@
               </div>
               <div class="field">
                 <label for="ukuran_seragam">Ukuran Seragam</label>
-                <input type="text" id="ukuran_seragam" name="ukuran_seragam" list="list_ukuran_seragam" placeholder="Ketik atau pilih Ukuran..." autocomplete="off" />
+                <input type="text" id="ukuran_seragam" name="ukuran_seragam" list="list_ukuran_seragam"
+                  placeholder="Ketik atau pilih Ukuran..." autocomplete="off" />
                 <datalist id="list_ukuran_seragam">
                   <option value="-"></option>
                   <option value="S"></option>
@@ -1024,22 +1030,29 @@
               </div>
               <div class="field">
                 <label for="provinsi">Provinsi</label>
-                <input type="text" id="provinsi" name="provinsi" list="list_provinsi" value="JAWA BARAT" placeholder="Ketik atau pilih Provinsi..." onchange="onProvinsiChange()" oninput="onProvinsiChange()" autocomplete="off" />
+                <input type="text" id="provinsi" name="provinsi" list="list_provinsi" value="JAWA BARAT"
+                  placeholder="Ketik atau pilih Provinsi..." onchange="onProvinsiChange()" oninput="onProvinsiChange()"
+                  autocomplete="off" />
                 <datalist id="list_provinsi"></datalist>
               </div>
               <div class="field">
                 <label for="kab_kota">Kabupaten / Kota</label>
-                <input type="text" id="kab_kota" name="kab_kota" list="list_kab_kota" placeholder="Ketik atau pilih Kab/Kota..." onchange="onKabKotaChange()" oninput="onKabKotaChange()" autocomplete="off" />
+                <input type="text" id="kab_kota" name="kab_kota" list="list_kab_kota"
+                  placeholder="Ketik atau pilih Kab/Kota..." onchange="onKabKotaChange()" oninput="onKabKotaChange()"
+                  autocomplete="off" />
                 <datalist id="list_kab_kota"></datalist>
               </div>
               <div class="field">
                 <label for="kecamatan">Kecamatan</label>
-                <input type="text" id="kecamatan" name="kecamatan" list="list_kecamatan" placeholder="Ketik atau pilih Kecamatan..." onchange="onKecamatanChange()" oninput="onKecamatanChange()" autocomplete="off" />
+                <input type="text" id="kecamatan" name="kecamatan" list="list_kecamatan"
+                  placeholder="Ketik atau pilih Kecamatan..." onchange="onKecamatanChange()"
+                  oninput="onKecamatanChange()" autocomplete="off" />
                 <datalist id="list_kecamatan"></datalist>
               </div>
               <div class="field">
                 <label for="kelurahan">Kelurahan / Desa</label>
-                <input type="text" id="kelurahan" name="kelurahan" list="list_kelurahan" placeholder="Ketik atau pilih Kelurahan/Desa..." autocomplete="off" />
+                <input type="text" id="kelurahan" name="kelurahan" list="list_kelurahan"
+                  placeholder="Ketik atau pilih Kelurahan/Desa..." autocomplete="off" />
                 <datalist id="list_kelurahan"></datalist>
               </div>
             </div>
@@ -1060,7 +1073,8 @@
               </div>
               <div class="field">
                 <label for="pendidikan_ayah">Pendidikan Ayah</label>
-                <input type="text" id="pendidikan_ayah" name="pendidikan_ayah" list="list_pendidikan" placeholder="Ketik atau pilih Pendidikan..." autocomplete="off" />
+                <input type="text" id="pendidikan_ayah" name="pendidikan_ayah" list="list_pendidikan"
+                  placeholder="Ketik atau pilih Pendidikan..." autocomplete="off" />
                 <datalist id="list_pendidikan">
                   <option value="-"></option>
                   <option value="SD"></option>
@@ -1074,7 +1088,8 @@
               </div>
               <div class="field">
                 <label for="pekerjaan_ayah">Pekerjaan Ayah</label>
-                <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah" list="list_pekerjaan_ayah" placeholder="Ketik atau pilih Pekerjaan..." autocomplete="off" />
+                <input type="text" id="pekerjaan_ayah" name="pekerjaan_ayah" list="list_pekerjaan_ayah"
+                  placeholder="Ketik atau pilih Pekerjaan..." autocomplete="off" />
                 <datalist id="list_pekerjaan_ayah">
                   <option value="-"></option>
                   <option value="KARYAWAN SWASTA"></option>
@@ -1088,7 +1103,8 @@
               </div>
               <div class="field">
                 <label for="penghasilan_ayah">Penghasilan Ayah</label>
-                <input type="text" id="penghasilan_ayah" name="penghasilan_ayah" list="list_penghasilan" placeholder="Ketik atau pilih Penghasilan..." autocomplete="off" />
+                <input type="text" id="penghasilan_ayah" name="penghasilan_ayah" list="list_penghasilan"
+                  placeholder="Ketik atau pilih Penghasilan..." autocomplete="off" />
                 <datalist id="list_penghasilan">
                   <option value="-"></option>
                   <option value="< 1 Juta"></option>
@@ -1119,11 +1135,13 @@
               </div>
               <div class="field">
                 <label for="pendidikan_ibu">Pendidikan Ibu</label>
-                <input type="text" id="pendidikan_ibu" name="pendidikan_ibu" list="list_pendidikan" placeholder="Ketik atau pilih Pendidikan..." autocomplete="off" />
+                <input type="text" id="pendidikan_ibu" name="pendidikan_ibu" list="list_pendidikan"
+                  placeholder="Ketik atau pilih Pendidikan..." autocomplete="off" />
               </div>
               <div class="field">
                 <label for="pekerjaan_ibu">Pekerjaan Ibu</label>
-                <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu" list="list_pekerjaan_ibu" value="MENGURUS RUMAH TANGGA" placeholder="Ketik atau pilih Pekerjaan..." autocomplete="off" />
+                <input type="text" id="pekerjaan_ibu" name="pekerjaan_ibu" list="list_pekerjaan_ibu"
+                  value="MENGURUS RUMAH TANGGA" placeholder="Ketik atau pilih Pekerjaan..." autocomplete="off" />
                 <datalist id="list_pekerjaan_ibu">
                   <option value="MENGURUS RUMAH TANGGA"></option>
                   <option value="KARYAWAN SWASTA"></option>
@@ -1138,7 +1156,8 @@
               </div>
               <div class="field">
                 <label for="penghasilan_ibu">Penghasilan Ibu</label>
-                <input type="text" id="penghasilan_ibu" name="penghasilan_ibu" list="list_penghasilan" placeholder="Ketik atau pilih Penghasilan..." autocomplete="off" />
+                <input type="text" id="penghasilan_ibu" name="penghasilan_ibu" list="list_penghasilan"
+                  placeholder="Ketik atau pilih Penghasilan..." autocomplete="off" />
               </div>
               <div class="field">
                 <label for="no_hp_ibu">No. HP Ibu</label>
